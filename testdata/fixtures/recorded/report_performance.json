@@ -1,0 +1,239 @@
+{
+  "data": {
+    "chart_data": [
+      {
+        "0": {
+          "ResponseTimeChart": {
+            "95_percentile": [
+              5
+            ],
+            "average": [
+              5
+            ],
+            "chart_data": [
+              [
+                "2026-12-08T16:00:00+0530",
+                5
+              ]
+            ],
+            "max": [
+              11
+            ],
+            "min": [
+              2
+            ]
+          }
+        }
+      },
+      {
+        "LocationResponseTimeChart": [
+          {
+            "52": {
+              "95_percentile": [
+                2
+              ],
+              "average": [
+                2
+              ],
+              "chart_data": [
+                [
+                  "2026-12-08T16:00:00+0530",
+                  2
+                ]
+              ],
+              "label": "Tokyo - JP",
+              "max": [
+                2
+              ],
+              "min": [
+                1
+              ]
+            }
+          },
+          {
+            "105": {
+              "95_percentile": [
+                5
+              ],
+              "average": [
+                5
+              ],
+              "chart_data": [
+                [
+                  "2026-12-08T16:00:00+0530",
+                  5
+                ]
+              ],
+              "label": "New Delhi - IN",
+              "max": [
+                6
+              ],
+              "min": [
+                4
+              ]
+            }
+          },
+          {
+            "104": {
+              "95_percentile": [
+                1
+              ],
+              "average": [
+                1
+              ],
+              "chart_data": [
+                [
+                  "2026-12-08T16:00:00+0530",
+                  1
+                ]
+              ],
+              "label": "Taipei - TW",
+              "max": [
+                1
+              ],
+              "min": [
+                0
+              ]
+            }
+          },
+          {
+            "62": {
+              "95_percentile": [
+                5
+              ],
+              "average": [
+                5
+              ],
+              "chart_data": [
+                [
+                  "2026-12-08T16:00:00+0530",
+                  5
+                ]
+              ],
+              "label": "Seoul - SK",
+              "max": [
+                11
+              ],
+              "min": [
+                2
+              ]
+            }
+          },
+          {
+            "35": {
+              "95_percentile": [
+                45
+              ],
+              "average": [
+                45
+              ],
+              "chart_data": [
+                [
+                  "2026-12-08T16:00:00+0530",
+                  45
+                ]
+              ],
+              "label": "Tel Aviv - IL",
+              "max": [
+                45
+              ],
+              "min": [
+                44
+              ]
+            }
+          },
+          {
+            "100": {
+              "95_percentile": [
+                15
+              ],
+              "average": [
+                15
+              ],
+              "chart_data": [
+                [
+                  "2026-12-08T16:00:00+0530",
+                  15
+                ]
+              ],
+              "label": "Hyderabad - IN",
+              "max": [
+                15
+              ],
+              "min": [
+                15
+              ]
+            }
+          },
+          {
+            "109": {
+              "95_percentile": [
+                37
+              ],
+              "average": [
+                37
+              ],
+              "chart_data": [
+                [
+                  "2026-12-08T16:00:00+0530",
+                  37
+                ]
+              ],
+              "label": "Kolkata - IN",
+              "max": [
+                40
+              ],
+              "min": [
+                34
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "info": {
+      "end_time": "2026-12-08T16:55:24+0530",
+      "formatted_end_time": "8 December 2026, 4:55 pm IST",
+      "formatted_generated_time": "8 December 2026, 4:55 pm IST",
+      "formatted_start_time": "7 December 2026, 4:55 pm IST",
+      "generated_time": "2026-12-08T16:55:24+0530",
+      "metric_aggregation": 0,
+      "metric_aggregation_name": "Average",
+      "monitor_type": "DNS",
+      "period": 1,
+      "period_name": "Last 24 Hours",
+      "report_name": "Performance Report",
+      "report_type": 16,
+      "resource_id": "100000000000000015",
+      "resource_name": "monitor-11",
+      "resource_type": 2,
+      "resource_type_name": "Monitor",
+      "segment_type": 2,
+      "segment_type_name": "Day of Week",
+      "start_time": "2026-12-07T16:55:24+0530"
+    },
+    "table_data": {
+      "0": {
+        "RESPONSETIME": {
+          "95_percentile": 5,
+          "95_percentile_description": "95th Percentile",
+          "average": 5,
+          "average_description": "Average Time",
+          "base_unit": "ms",
+          "chart_data": [
+            [
+              "2026-12-08T16:00:00+0530",
+              5
+            ]
+          ],
+          "max": 11,
+          "max_description": "Max Resp Time",
+          "min": 2,
+          "min_description": "Min Resp Time",
+          "title": "Response Time",
+          "unit": "ms"
+        }
+      }
+    }
+  }
+}

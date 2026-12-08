@@ -1,0 +1,39 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "monitor_id": "726000000002465",
+    "report": [
+      {
+        "availability": "1",
+        "collectiontime": "2015-01-11T12:00:00-0700",
+        "connection_time": "268",
+        "dns_time": "10",
+        "ssl_time": "300",
+        "response_time": "951",
+        "response_code": "200",
+        "content_length": "12900",
+        "location_id": "1",
+        "nameserver": "156.154.67.90",
+        "resolved_ip": "127.0.0.1",
+        "reason": "The String \"My Bills\" is not available in response.",
+        "data_collection_type": "1"
+      },
+      {
+        "availability": "1",
+        "collectiontime": "2015-01-11T12:05:00-0700",
+        "connection_time": "250",
+        "dns_time": "11",
+        "ssl_time": "250",
+        "response_time": "900",
+        "response_code": "200",
+        "content_length": "12900",
+        "location_id": "1",
+        "nameserver": "156.154.67.90",
+        "resolved_ip": "127.0.0.1",
+        "reason": "The String \"My Bills\" is not available in response.",
+        "data_collection_type": "1"
+      }
+    ]
+  }
+}

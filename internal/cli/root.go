@@ -130,7 +130,7 @@ Start with:  s247cli auth login`,
 	pf.StringVar(&a.flags.profile, "profile", "", "named profile from the config file (env S247_PROFILE)")
 	pf.StringVar(&a.flags.dc, "dc", "", "data center: "+strings.Join(dc.Codes(), ", ")+" (env S247_DC)")
 
-	root.AddCommand(newAuthCmd(a), newCurrentStatusCmd(a), newMonitorsCmd(a), newAPICmd(a), newVersionCmd(a))
+	root.AddCommand(newAuthCmd(a), newCurrentStatusCmd(a), newMonitorsCmd(a), newReportsCmd(a), newLogsCmd(a), newAPICmd(a), newVersionCmd(a))
 	return root, a
 }
 

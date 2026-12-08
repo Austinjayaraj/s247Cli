@@ -1,0 +1,175 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "table_data": {
+      "113770000000073133": {
+        "RESPONSETIME": {
+          "max": 1895,
+          "min": 1780,
+          "average": 1868,
+          "95_percentile": 1895,
+          "95_percentile_description": "95th Percentile Time",
+          "unit": "alerts.time.milliseconds",
+          "average_description": "reports.average.time",
+          "title": "global.responsetime",
+          "chart_data": [
+            [
+              "2016-02-01T00:00:00-0800",
+              1780
+            ],
+            [
+              "2016-03-01T00:00:00-0800",
+              1890
+            ],
+            [
+              "2016-04-01T00:00:00-0700",
+              1895
+            ]
+          ]
+        }
+      }
+    },
+    "info": {
+      "resource_name": "FEB-12",
+      "end_time": "2017-01-01T00:00:00-0800",
+      "resource_type_name": "Monitor",
+      "report_name": "Performance Report",
+      "period_name": "This Year",
+      "formatted_start_time": "January 1, 2016 12:00 AM PST",
+      "generated_time": "2016-04-26T05:25:36-0700",
+      "resource_tags": [
+        "rum:rum app",
+        "app:redis",
+        "app:nginx"
+      ],
+      "formatted_end_time": "January 1, 2017 12:00 AM PST",
+      "segment_type": 5,
+      "start_time": "2016-01-01T00:00:00-0800",
+      "resource_type": 2,
+      "period": 8,
+      "formatted_generated_time": "April 26, 2016 5:25 AM PDT",
+      "resource_id": "113770000021171001",
+      "monitor_type": "URL",
+      "report_type": 16,
+      "metric_aggregation_name": "Average",
+      "metric_aggregation": 0
+    },
+    "chart_data": [
+      {
+        "ResponseTimeReportChart": [
+          {
+            "113770000000073133": {
+              "max": [
+                1896
+              ],
+              "label": "priya-1711",
+              "min": [
+                1780
+              ],
+              "95_percentile": [
+                1895
+              ],
+              "average": [
+                1868
+              ],
+              "chart_data": [
+                [
+                  "2016-04-01T00:00:00-0700",
+                  4,
+                  229,
+                  226,
+                  1436
+                ],
+                [
+                  "2016-03-01T00:00:00-0800",
+                  2,
+                  222,
+                  222,
+                  1445
+                ],
+                [
+                  "2016-02-01T00:00:00-0800",
+                  10,
+                  217,
+                  217,
+                  1336
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "ThroughputChart": [
+          {
+            "113770000000073133": {
+              "max": [
+                28
+              ],
+              "label": "priya-1711",
+              "min": [
+                22
+              ],
+              "95_percentile": [
+                28
+              ],
+              "average": [
+                27
+              ],
+              "chart_data": [
+                [
+                  "2016-04-01T00:00:00-0700",
+                  22
+                ],
+                [
+                  "2016-03-01T00:00:00-0800",
+                  28
+                ],
+                [
+                  "2016-02-01T00:00:00-0800",
+                  27
+                ]
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "LocationResponseTimeChart": [
+          {
+            "113770000000073133": {
+              "max": [
+                1895
+              ],
+              "label": "priya-1711",
+              "min": [
+                1780
+              ],
+              "95_percentile": [
+                1895
+              ],
+              "average": [
+                1868
+              ],
+              "chart_data": [
+                [
+                  "2016-04-01T00:00:00-0700",
+                  1895
+                ],
+                [
+                  "2016-03-01T00:00:00-0800",
+                  1890
+                ],
+                [
+                  "2016-02-01T00:00:00-0800",
+                  1780
+                ]
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

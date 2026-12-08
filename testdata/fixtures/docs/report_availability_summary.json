@@ -1,0 +1,181 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "summary_details": {
+      "down_count": 19,
+      "downtime_duration": "7 days 15 Hrs 36 Mins ",
+      "availability_percentage": 93.37,
+      "mtbf": "6 days 18 Hrs 6 Mins ",
+      "unmanaged_duration": "0 Mins 1 Secs",
+      "alarm_count": 229,
+      "mttr": "9 Hrs 40 Mins ",
+      "maintenance_percentage": 1.07,
+      "maintenance_duration": "1 days 11 Hrs 12 Mins ",
+      "availability_duration": "128 days 7 Hrs 57 Mins ",
+      "unmanaged_percentage": 0,
+      "downtime_percentage": 5.57
+    },
+    "charts": [
+      {
+        "name": "Availability Percentage",
+        "key": "percentage_chart",
+        "data": [
+          [
+            "2017-01-01T00:00:00+0530",
+            99.93,
+            0.07,
+            0
+          ],
+          [
+            "2017-01-08T00:00:00+0530",
+            99.96,
+            0.04,
+            0
+          ]
+        ]
+      },
+      {
+        "name": "Downtime (count)",
+        "key": "down_count_chart",
+        "data": [
+          [
+            "2017-01-01T00:00:00+0530",
+            4
+          ],
+          [
+            "2017-01-08T00:00:00+0530",
+            2
+          ]
+        ]
+      }
+    ],
+    "outage_details": [
+      {
+        "display_name": "Zylker",
+        "outages": [
+          {
+            "outage_id": "123123123",
+            "rca": "zip_12345678.zip",
+            "end_time": "2017-05-02T02:52:37+0530",
+            "duration": "2 Mins 27 Secs",
+            "reason": "This url is forbidden.",
+            "latest_comment": "Connection timed out when connecting from Remote Host",
+            "start_time": "2017-05-02T02:50:09+0530",
+            "acknowledgements": [
+              {
+                "zuid": "123123"
+              },
+              {
+                "zuid": "111222"
+              }
+            ],
+            "type": 0,
+            "image_file": "https://www.site24x7.com/app/screenshot/example"
+          },
+          {
+            "outage_id": "11111222",
+            "rca": "zip_1111222.zip",
+            "end_time": "2017-04-13T05:12:30+0530",
+            "duration": "2 Mins 10 Secs",
+            "reason": "This url is forbidden.",
+            "latest_comment": "Connection timed out when connecting from Remote Host",
+            "start_time": "2017-04-13T05:10:20+0530",
+            "acknowledgements": [
+              {
+                "zuid": "111444"
+              },
+              {
+                "zuid": "111555"
+              }
+            ],
+            "type": 0,
+            "image_file": "https://www.site24x7.com/app/screenshot/example"
+          }
+        ],
+        "monitor_id": "123123123"
+      }
+    ],
+    "profile_details": {
+      "threshold_profiles": [
+        {
+          "name": "Threshold Profile URL",
+          "down_condition": "Report Site as Down on Failure from: 3 Locations"
+        }
+      ],
+      "threshold_profile_details": [
+        {
+          "attributeid": 7,
+          "threshold": "Yes",
+          "units": "%",
+          "label": "url.newmonitor.advanced.contentmodified",
+          "alert_type": 2
+        }
+      ],
+      "location_profiles": [
+        {
+          "locations": "New Jersey - US,Dallas - US",
+          "name": "Location Profile - US"
+        }
+      ]
+    },
+    "availability_details": [
+      {
+        "down_count": 26,
+        "name": "New Jersey - US",
+        "downtime_duration": "7 days 15 Hrs 51 Mins ",
+        "availability_percentage": 93.36,
+        "mtbf": "4 days 22 Hrs 27 Mins ",
+        "unmanaged_duration": "91 days 17 Hrs 5 Mins ",
+        "location_id": "2",
+        "mttr": "7 Hrs 4 Mins ",
+        "maintenance_percentage": 1.07,
+        "last_down": "2017-05-02T02:50:09+0530",
+        "maintenance_duration": "1 days 11 Hrs 12 Mins ",
+        "availability_duration": "128 days 7 Hrs 42 Mins ",
+        "monitor_id": "123123123",
+        "unmanaged_percentage": 66.73,
+        "downtime_percentage": 5.57
+      },
+      {
+        "down_count": 21,
+        "name": "Dallas - US",
+        "downtime_duration": "7 days 16 Hrs 25 Mins ",
+        "availability_percentage": 93.34,
+        "mtbf": "6 days 2 Hrs 37 Mins ",
+        "unmanaged_duration": "0 Mins 1 Secs",
+        "location_id": "7",
+        "mttr": "8 Hrs 47 Mins ",
+        "maintenance_percentage": 1.07,
+        "last_down": "2017-05-12T01:09:32+0530",
+        "maintenance_duration": "1 days 11 Hrs 12 Mins ",
+        "availability_duration": "128 days 7 Hrs 8 Mins ",
+        "monitor_id": "123123123",
+        "unmanaged_percentage": 0,
+        "downtime_percentage": 5.59
+      }
+    ],
+    "info": {
+      "resource_name": "Zylker",
+      "end_time": "2018-01-01T00:00:00+0530",
+      "resource_type_name": "Monitor",
+      "report_name": "Availability Summary Report",
+      "period_name": "This Year",
+      "formatted_start_time": "January 1, 2017 12:00 AM IST",
+      "generated_time": "2017-05-18T10:44:38+0530",
+      "resource_tags": [
+        "rum:rum app",
+        "app:redis",
+        "app:nginx"
+      ],
+      "formatted_end_time": "January 1, 2018 12:00 AM IST",
+      "segment_type": 4,
+      "start_time": "2017-01-01T00:00:00+0530",
+      "resource_type": 2,
+      "period": 8,
+      "formatted_generated_time": "May 18, 2017 10:44 AM IST",
+      "resource_id": "123123123",
+      "report_type": 11
+    }
+  }
+}

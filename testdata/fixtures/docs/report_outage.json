@@ -1,0 +1,67 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "outage_details": [
+      {
+        "display_name": "FEB18-3",
+        "outages": [
+          {
+            "outage_id": "1460988728491",
+            "end_time": "2016-04-19T15:19:36+0530",
+            "type": 0,
+            "start_time": "2016-04-19T00:00:00+0530",
+            "reason": "Unable to connect to http://zylker-0551:9090/manager/status.",
+            "latest_comment": "Connection timed out when connecting to http://zylker-0551:9090/manager/status from Remote Host",
+            "duration": "15 Hrs 20 Mins "
+          }
+        ],
+        "monitor_id": "113770000021689043"
+      }
+    ],
+    "summary_details": {
+      "down_count": 1,
+      "threshold_profile_details": [],
+      "downtime_duration": "15 Hrs 20 Mins ",
+      "availability_percentage": 0,
+      "threshold_profiles": [
+        {
+          "name": "TH-ES-FEB18",
+          "show_name": false,
+          "down_condition": "Report Site as Down on Failure from: All Locations"
+        }
+      ],
+      "mtbf": "0 Mins 0 Secs",
+      "unmanaged_duration": "0 Mins 0 Secs",
+      "location_profiles": [
+        {
+          "locations": "Dallas - US,Chicago - US,Chennai - IN,Los Angeles - US,Denver - US,Kansas - US",
+          "name": "ES-LP-FEB18"
+        }
+      ],
+      "alarm_count": 1,
+      "mttr": "15 Hrs 20 Mins ",
+      "maintenance_percentage": 0,
+      "maintenance_duration": "0 Mins 0 Secs",
+      "availability_duration": "0 Mins 0 Secs",
+      "unmanaged_percentage": 0,
+      "downtime_percentage": 100
+    },
+    "info": {
+      "resource_name": "FEB18-3",
+      "end_time": "2016-04-20T00:00:00+0530",
+      "resource_type_name": "Monitor",
+      "report_name": "Outage Report",
+      "period_name": "Today",
+      "formatted_start_time": "April 19, 2016 12:00 AM IST",
+      "generated_time": "2016-04-19T15:19:36+0530",
+      "formatted_end_time": "April 20, 2016 12:00 AM IST",
+      "start_time": "2016-04-19T00:00:00+0530",
+      "resource_type": 2,
+      "period": 3,
+      "formatted_generated_time": "April 19, 2016 3:19 PM IST",
+      "resource_id": "113770000021689043",
+      "report_type": 12
+    }
+  }
+}

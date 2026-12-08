@@ -3,27 +3,27 @@
     "attributeName": "RESPONSETIME",
     "attribute_key": "response_time",
     "attribute_label": "Response Time",
-    "attribute_value": 10,
+    "attribute_value": 11,
     "check_frequency": "5",
-    "last_polled_time": "2026-12-08T16:25:10+0530",
+    "last_polled_time": "2026-12-08T16:50:25+0530",
     "locations": [
       {
-        "attribute_value": 45,
-        "last_polled_time": "2026-12-08T16:19:51+0530",
+        "attribute_value": 44,
+        "last_polled_time": "2026-12-08T16:50:25+0530",
         "location_id": "35",
         "location_name": "Tel Aviv - IL",
         "status": 1
       },
       {
-        "attribute_value": 2,
-        "last_polled_time": "2026-12-08T16:19:51+0530",
+        "attribute_value": 1,
+        "last_polled_time": "2026-12-08T16:50:25+0530",
         "location_id": "52",
         "location_name": "Tokyo - JP",
         "status": 1
       },
       {
-        "attribute_value": 10,
-        "last_polled_time": "2026-12-08T16:25:10+0530",
+        "attribute_value": 11,
+        "last_polled_time": "2026-12-08T16:50:25+0530",
         "location_id": "62",
         "location_name": "Seoul - SK",
         "primary_location": true,
@@ -31,36 +31,36 @@
       },
       {
         "attribute_value": 15,
-        "last_polled_time": "2026-12-08T16:19:51+0530",
+        "last_polled_time": "2026-12-08T16:50:25+0530",
         "location_id": "100",
         "location_name": "Hyderabad - IN",
         "status": 1
       },
       {
-        "attribute_value": 1,
-        "last_polled_time": "2026-12-08T16:19:51+0530",
+        "attribute_value": 0,
+        "last_polled_time": "2026-12-08T16:50:25+0530",
         "location_id": "104",
         "location_name": "Taipei - TW",
         "status": 1
       },
       {
-        "attribute_value": 6,
-        "last_polled_time": "2026-12-08T16:19:51+0530",
+        "attribute_value": 4,
+        "last_polled_time": "2026-12-08T16:50:25+0530",
         "location_id": "105",
         "location_name": "New Delhi - IN",
         "status": 1
       },
       {
-        "attribute_value": 40,
-        "last_polled_time": "2026-12-08T16:19:51+0530",
+        "attribute_value": 34,
+        "last_polled_time": "2026-12-08T16:50:25+0530",
         "location_id": "109",
         "location_name": "Kolkata - IN",
         "status": 1
       }
     ],
-    "monitor_id": "100000000000000004",
+    "monitor_id": "100000000000000015",
     "monitor_type": "DNS",
-    "name": "monitor-1",
+    "name": "monitor-11",
     "status": 1,
     "unit": "ms"
   }

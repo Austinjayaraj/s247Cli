@@ -240,4 +240,32 @@ func TestRecordedFixturesParse(t *testing.T) {
 	if one := MonitorStatusFrom(rec); one.ID == "" || len(one.Locations) == 0 {
 		t.Errorf("one monitor %+v", one)
 	}
+
+	av, err := ParseAvailability(read("report_availability.json"))
+	if err != nil || av.Report.MonitorID == "" || av.Report.From == "" {
+		t.Errorf("availability %+v %v", av, err)
+	}
+	av, err = ParseAvailability(read("report_availability_summary.json"))
+	if err != nil || len(av.Locations) == 0 || av.Locations[0].Location == "" {
+		t.Errorf("availability summary %+v %v", av, err)
+	}
+	perf, err := ParsePerformance(read("report_performance.json"), true)
+	if err != nil || len(perf.Metrics) == 0 || perf.Metrics[0].Average == nil {
+		t.Errorf("performance %+v %v", perf, err)
+	}
+	for _, f := range []string{"report_outage.json", "report_alarms.json", "report_alarm_monitor.json"} {
+		o, err := ParseOutages(read(f))
+		if err != nil || o.Report.Period == "" {
+			t.Errorf("%s: %+v %v", f, o, err)
+		}
+		for _, x := range o.Outages {
+			if x.MonitorID == "" || x.Start == "" || strings.HasPrefix(x.Type, "unknown") {
+				t.Errorf("%s: incomplete outage %+v", f, x)
+			}
+		}
+	}
+	polls, err := ParseLogReport(read("log_report.json"), true)
+	if err != nil || len(polls) == 0 || polls[0].Time == "" || polls[0].LocationID == "" {
+		t.Errorf("log report %+v %v", polls, err)
+	}
 }

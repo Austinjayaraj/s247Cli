@@ -51,6 +51,7 @@ var (
 // nameKeys hold human-chosen names; their values are replaced wholesale.
 var nameKeys = map[string]string{
 	"name": "monitor", "display_name": "monitor", "monitor_name": "monitor",
+	"resource_name": "monitor", "sourcename": "monitor", "monitorgroup": "group", "globalservicename": "host",
 	"group_name": "group", "dashboard_name": "dashboard", "widget_name": "widget",
 	"user_name": "user", "username": "user", "email_address": "email", "email": "email",
 	"description": "text", "host_name": "host", "hostname": "host", "server": "host",

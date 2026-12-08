@@ -1,0 +1,171 @@
+{
+  "data": {
+    "info": {
+      "end_time": "2026-12-08T16:55:23+0530",
+      "formatted_end_time": "December 8, 2026, 4:55 PM IST",
+      "formatted_generated_time": "December 8, 2026, 4:55 PM IST",
+      "formatted_start_time": "December 7, 2026, 4:55 PM IST",
+      "generated_time": "2026-12-08T16:55:23+0530",
+      "monitor_type": "DNS",
+      "period": 1,
+      "period_name": "Last 24 Hours",
+      "report_name": "Server - Resources Report",
+      "report_type": 31,
+      "resource_id": "100000000000000015",
+      "resource_name": "monitor-11",
+      "resource_type": 2,
+      "resource_type_name": "Monitor",
+      "start_time": "2026-12-07T16:55:23+0530"
+    },
+    "location_availability": [
+      {
+        "availability_duration": "35 Mins 55 Secs",
+        "availability_percentage": 100,
+        "down_count": 0,
+        "down_details": [],
+        "downtime_duration": "0 Mins 0 Secs",
+        "downtime_percentage": 0,
+        "location_id": "62",
+        "maintenance_duration": "0 Mins 0 Secs",
+        "maintenance_percentage": 0,
+        "monitor_id": "100000000000000015",
+        "mtbf": "0 Mins 0 Secs",
+        "mttr": "0 Mins 0 Secs",
+        "name": "monitor-95",
+        "unmanaged_duration": "0 Mins 0 Secs",
+        "unmanaged_percentage": 0
+      },
+      {
+        "availability_duration": "35 Mins 55 Secs",
+        "availability_percentage": 100,
+        "down_count": 0,
+        "down_details": [],
+        "downtime_duration": "0 Mins 0 Secs",
+        "downtime_percentage": 0,
+        "location_id": "35",
+        "maintenance_duration": "0 Mins 0 Secs",
+        "maintenance_percentage": 0,
+        "monitor_id": "100000000000000015",
+        "mtbf": "0 Mins 0 Secs",
+        "mttr": "0 Mins 0 Secs",
+        "name": "monitor-96",
+        "unmanaged_duration": "0 Mins 0 Secs",
+        "unmanaged_percentage": 0
+      },
+      {
+        "availability_duration": "35 Mins 55 Secs",
+        "availability_percentage": 100,
+        "down_count": 0,
+        "down_details": [],
+        "downtime_duration": "0 Mins 0 Secs",
+        "downtime_percentage": 0,
+        "location_id": "52",
+        "maintenance_duration": "0 Mins 0 Secs",
+        "maintenance_percentage": 0,
+        "monitor_id": "100000000000000015",
+        "mtbf": "0 Mins 0 Secs",
+        "mttr": "0 Mins 0 Secs",
+        "name": "monitor-97",
+        "unmanaged_duration": "0 Mins 0 Secs",
+        "unmanaged_percentage": 0
+      },
+      {
+        "availability_duration": "35 Mins 55 Secs",
+        "availability_percentage": 100,
+        "down_count": 0,
+        "down_details": [],
+        "downtime_duration": "0 Mins 0 Secs",
+        "downtime_percentage": 0,
+        "location_id": "100",
+        "maintenance_duration": "0 Mins 0 Secs",
+        "maintenance_percentage": 0,
+        "monitor_id": "100000000000000015",
+        "mtbf": "0 Mins 0 Secs",
+        "mttr": "0 Mins 0 Secs",
+        "name": "monitor-98",
+        "unmanaged_duration": "0 Mins 0 Secs",
+        "unmanaged_percentage": 0
+      },
+      {
+        "availability_duration": "35 Mins 55 Secs",
+        "availability_percentage": 100,
+        "down_count": 0,
+        "down_details": [],
+        "downtime_duration": "0 Mins 0 Secs",
+        "downtime_percentage": 0,
+        "location_id": "104",
+        "maintenance_duration": "0 Mins 0 Secs",
+        "maintenance_percentage": 0,
+        "monitor_id": "100000000000000015",
+        "mtbf": "0 Mins 0 Secs",
+        "mttr": "0 Mins 0 Secs",
+        "name": "monitor-99",
+        "unmanaged_duration": "0 Mins 0 Secs",
+        "unmanaged_percentage": 0
+      },
+      {
+        "availability_duration": "35 Mins 55 Secs",
+        "availability_percentage": 100,
+        "down_count": 0,
+        "down_details": [],
+        "downtime_duration": "0 Mins 0 Secs",
+        "downtime_percentage": 0,
+        "location_id": "105",
+        "maintenance_duration": "0 Mins 0 Secs",
+        "maintenance_percentage": 0,
+        "monitor_id": "100000000000000015",
+        "mtbf": "0 Mins 0 Secs",
+        "mttr": "0 Mins 0 Secs",
+        "name": "monitor-100",
+        "unmanaged_duration": "0 Mins 0 Secs",
+        "unmanaged_percentage": 0
+      },
+      {
+        "availability_duration": "35 Mins 55 Secs",
+        "availability_percentage": 100,
+        "down_count": 0,
+        "down_details": [],
+        "downtime_duration": "0 Mins 0 Secs",
+        "downtime_percentage": 0,
+        "location_id": "109",
+        "maintenance_duration": "0 Mins 0 Secs",
+        "maintenance_percentage": 0,
+        "monitor_id": "100000000000000015",
+        "mtbf": "0 Mins 0 Secs",
+        "mttr": "0 Mins 0 Secs",
+        "name": "monitor-101",
+        "unmanaged_duration": "0 Mins 0 Secs",
+        "unmanaged_percentage": 0
+      }
+    ],
+    "outage_details": [],
+    "summary_details": {
+      "alarm_count": 0,
+      "availability_duration": "35 Mins 55 Secs",
+      "availability_percentage": 100,
+      "down_count": 0,
+      "downtime_duration": "0 Mins 0 Secs",
+      "downtime_percentage": 0,
+      "location_profiles": [
+        {
+          "locations": "Tel Aviv - IL,Tokyo - JP,Seoul - SK,Hyderabad - IN,Taipei - TW,New Delhi - IN,Kolkata - IN",
+          "name": "monitor-102"
+        }
+      ],
+      "maintenance_duration": "0 Mins 0 Secs",
+      "maintenance_percentage": 0,
+      "mtbf": "0 Mins 0 Secs",
+      "mttr": "0 Mins 0 Secs",
+      "threshold_profile_details": [],
+      "threshold_profiles": [
+        {
+          "down_condition": "Report Site as Down on Failure from: 3 Locations",
+          "name": "monitor-103",
+          "show_name": false
+        }
+      ],
+      "unmanaged_duration": "0 Mins 0 Secs",
+      "unmanaged_percentage": 0
+    }
+  }
+}

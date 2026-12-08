@@ -14,8 +14,10 @@ import (
 	"encoding/json"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/Austinjayaraj/s247Cli/internal/scrub"
 )
@@ -70,6 +72,7 @@ func TestLiveReadOnly(t *testing.T) {
 		if code, _, _ := liveRun(t, "monitors", "get", "1"); code != 4 && code != 1 {
 			t.Errorf("unknown monitor: exit %d, want 4 (or 1 if Site24x7 does not say 404)", code)
 		}
+		liveReports(t, id)
 	}
 
 	if os.Getenv("S247_RECORD") == "1" {
@@ -77,33 +80,77 @@ func TestLiveReadOnly(t *testing.T) {
 	}
 }
 
+// liveReports runs every report command once for one monitor. "logs search"
+// is experimental and has no live test.
+func liveReports(t *testing.T, id string) {
+	t.Helper()
+	for _, args := range [][]string{
+		{"reports", "availability", id},
+		{"reports", "availability", id, "--period", "7d", "--locations"},
+		{"reports", "availability", id, "--from", "2d", "--to", "1d"},
+		{"reports", "performance", id},
+		{"reports", "performance", id, "--period", "7d", "--granularity", "daily"},
+		{"reports", "outages", id, "--period", "30d"},
+		{"reports", "alarms"},
+		{"reports", "alarms", id},
+		{"logs", "monitor", id, "--limit", "5"},
+		{"logs", "monitor", id, "--from", "6h", "--metrics", "--limit", "5"},
+	} {
+		code, doc, stderr := liveRun(t, args...)
+		if code != 0 {
+			t.Errorf("%v: exit %d %s", args, code, stderr)
+			continue
+		}
+		if m, ok := doc["data"].(map[string]any); ok && m["report"] == nil {
+			t.Errorf("%v: no report info: %s", args, toJSON(doc))
+		}
+	}
+}
+
 // record saves scrubbed raw responses. One Scrubber for all files keeps IDs
 // and names consistent across them.
 func record(t *testing.T, monitors []any) {
 	t.Helper()
-	paths := map[string]string{
-		"status_count.json":   "/monitors/status/count",
-		"current_status.json": "/current_status",
-		"monitors.json":       "/monitors",
-		"monitor_groups.json": "/monitor_groups",
+	paths := map[string][]string{
+		"status_count.json":   {"/monitors/status/count"},
+		"current_status.json": {"/current_status"},
+		"monitors.json":       {"/monitors"},
+		"monitor_groups.json": {"/monitor_groups"},
+		"report_alarms.json":  {"/reports/alarm", "-q", "period=1"},
 	}
 	if len(monitors) > 0 {
 		id := monitors[0].(map[string]any)["id"].(string)
-		paths["current_status_monitor.json"] = "/current_status/" + id
-		paths["monitor.json"] = "/monitors/" + id
+		paths["current_status_monitor.json"] = []string{"/current_status/" + id}
+		paths["monitor.json"] = []string{"/monitors/" + id}
+		paths["report_availability.json"] = []string{"/availability/monitor/" + id, "-q", "period=1"}
+		paths["report_availability_summary.json"] = []string{"/reports/availability_summary/" + id, "-q", "period=2"}
+		paths["report_performance.json"] = []string{"/reports/performance/" + id, "-q", "period=1", "-q", "unit_of_time=2"}
+		paths["report_outage.json"] = []string{"/reports/outage/" + id, "-q", "period=5"}
+		paths["report_alarm_monitor.json"] = []string{"/reports/alarm/" + id, "-q", "period=1"}
+		paths["log_report.json"] = []string{"/reports/log_reports/" + id, "-q", "date=" + time.Now().Format("2006-01-02")}
 	}
+	names := make([]string, 0, len(paths))
+	for n := range paths {
+		names = append(names, n)
+	}
+	sort.Strings(names) // fixed order keeps scrubbed IDs stable between runs
 	if err := os.MkdirAll(recordedDir, 0o750); err != nil {
 		t.Fatal(err)
 	}
 	s := scrub.New()
-	for name, p := range paths {
+	for _, name := range names {
+		p := paths[name]
 		var out, errb bytes.Buffer
-		code := Execute(context.Background(), &Deps{Stdout: &out, Stderr: &errb, IsTTY: func() bool { return false }}, []string{"api", p, "-o", "json"})
+		code := Execute(context.Background(), &Deps{Stdout: &out, Stderr: &errb, IsTTY: func() bool { return false }}, append(append([]string{"api"}, p...), "-o", "json"))
 		if code != 0 {
 			t.Errorf("record %s: exit %d %s", p, code, errb.String())
 			continue
 		}
-		clean, err := s.JSON(out.Bytes())
+		body := out.Bytes()
+		if name == "current_status.json" {
+			body = trimCurrentStatus(t, body, 10)
+		}
+		clean, err := s.JSON(body)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -116,6 +163,56 @@ func record(t *testing.T, monitors []any) {
 		}
 		t.Logf("wrote %s (review before committing)", name)
 	}
+}
+
+// trimCurrentStatus keeps about max monitors, preferring ones that add a new
+// status/type combination, so the fixture stays small but representative.
+func trimCurrentStatus(t *testing.T, b []byte, max int) []byte {
+	t.Helper()
+	var doc struct {
+		Data struct {
+			Groups   []map[string]any `json:"monitor_groups"`
+			Monitors []map[string]any `json:"monitors"`
+		} `json:"data"`
+	}
+	if err := json.Unmarshal(b, &doc); err != nil {
+		t.Fatal(err)
+	}
+	seen := map[string]bool{}
+	kept := 0
+	pick := func(ms []map[string]any, limit int) []map[string]any {
+		var out []map[string]any
+		for _, m := range ms {
+			k := toJSON(m["status"]) + "/" + toJSON(m["monitor_type"])
+			if seen[k] || kept >= limit {
+				continue
+			}
+			seen[k] = true
+			kept++
+			out = append(out, m)
+		}
+		return out
+	}
+	monitors := pick(doc.Data.Monitors, max)
+	var groups []map[string]any
+	for _, g := range doc.Data.Groups {
+		gm, _ := g["monitors"].([]any)
+		ms := make([]map[string]any, 0, len(gm))
+		for _, m := range gm {
+			if mm, ok := m.(map[string]any); ok {
+				ms = append(ms, mm)
+			}
+		}
+		if keep := pick(ms, max); len(keep) > 0 {
+			g["monitors"] = keep
+			groups = append(groups, g)
+		}
+	}
+	out, err := json.Marshal(map[string]any{"data": map[string]any{"monitor_groups": groups, "monitors": monitors}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return out
 }
 
 func toJSON(v any) string {

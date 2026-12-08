@@ -1,0 +1,57 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "outage_details": [
+      {
+        "outages": [
+          {
+            "outage_id": "1437045147021",
+            "end_time": "2015-07-21T18:54:14-1100",
+            "type": 0,
+            "start_time": "2015-07-16T00:12:27-1100",
+            "duration": "5 days 18 Hrs 42 Mins ",
+            "reason": "Unable to connect to http://zylker-0551:9090/manager/status.",
+            "latest_comment": "Connection timed out when connecting to http://zylker-0551:9090/manager/status from Remote Host"
+          }
+        ],
+        "display_name": "apr14",
+        "monitor_id": "113770000008080001"
+      },
+      {
+        "outages": [
+          {
+            "outage_id": "1437376372832",
+            "end_time": "2015-07-21T18:54:14-1100",
+            "type": 0,
+            "start_time": "2015-07-19T20:12:52-1100",
+            "duration": "1 days 22 Hrs 41 Mins ",
+            "reason": "Unable to connect to VM Machine.",
+            "latest_comment": "Connection timed out when connecting to VM Machine from Remote Host"
+          },
+          {
+            "outage_id": "1436794673738",
+            "end_time": "2015-07-15T09:16:01-1100",
+            "type": 0,
+            "start_time": "2015-07-15T00:00:00-1100",
+            "duration": "9 Hrs 16 Mins ",
+            "reason": "Unable to connect to VM Machine.",
+            "latest_comment": "Connection timed out when connecting to VM Machine from Remote Host"
+          }
+        ],
+        "display_name": "AkhilVM!@#$",
+        "monitor_id": "113770000009636043"
+      }
+    ],
+    "info": {
+      "formatted_end_time": "July 22, 2015 12:00 AM GMT-11:00",
+      "generated_time": "2015-07-21T18:54:14-1100",
+      "end_time": "2015-07-22T00:00:00-1100",
+      "period_name": "Last 7 days",
+      "start_time": "2015-07-15T00:00:00-1100",
+      "timezone": "Etc/GMT+11",
+      "period": 2,
+      "formatted_start_time": "July 15, 2015 12:00 AM GMT-11:00"
+    }
+  }
+}

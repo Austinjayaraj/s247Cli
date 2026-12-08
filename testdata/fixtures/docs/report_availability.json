@@ -1,0 +1,35 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "summary_details": {
+      "down_count": 1,
+      "downtime_duration": "3 days 0 Hrs 0 Mins ",
+      "availability_percentage": 0,
+      "mtbf": "0 Mins 0 Secs",
+      "unmanaged_duration": "0 Mins 0 Secs",
+      "mttr": "3 days 0 Hrs 0 Mins ",
+      "maintenance_percentage": 0,
+      "maintenance_duration": "0 Mins 0 Secs",
+      "availability_duration": "0 Mins 0 Secs",
+      "unmanaged_percentage": 0,
+      "downtime_percentage": 100
+    },
+    "info": {
+      "resource_name": "Monitor",
+      "end_time": "2019-02-04T00:00:00+0530",
+      "resource_type_name": "Monitor",
+      "period_name": "This Month",
+      "formatted_start_time": "February 1, 2019 12:00 AM IST",
+      "formatted_end_time": "February 4, 2019 12:00 AM IST",
+      "generated_time": "2019-02-04T14:30:46+0530",
+      "start_time": "2019-02-01T00:00:00+0530",
+      "resource_type": 2,
+      "period": 13,
+      "formatted_generated_time": "February 4, 2019 2:30 PM IST",
+      "resource_id": "113770000025720011",
+      "monitor_type": "URL",
+      "monitor_count": 1
+    }
+  }
+}

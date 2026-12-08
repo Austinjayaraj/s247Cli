@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"net/url"
+	"regexp"
 	"strings"
 
 	"github.com/spf13/cobra"
@@ -35,6 +36,9 @@ func (a *app) get(ctx context.Context, path string, q url.Values) (json.RawMessa
 	return raw, nil
 }
 
+// winPath matches a leading "/" that MSYS (Git Bash) turned into a drive path.
+var winPath = regexp.MustCompile(`^[A-Za-z]:[/\\]`)
+
 func newAPICmd(a *app) *cobra.Command {
 	var params []string
 	cmd := &cobra.Command{
@@ -62,6 +66,9 @@ Endpoint reference: https://www.site24x7.com/help/api/`,
 				q.Add(k, v)
 			}
 			path := args[0]
+			if winPath.MatchString(path) {
+				return output.Usage("path %q looks like a Windows path: Git Bash rewrote the leading /. Drop the slash (s247cli api monitors) or set MSYS_NO_PATHCONV=1", path)
+			}
 			if strings.Contains(path, "://") || strings.Contains(path, "..") {
 				return output.Usage("path must be relative to the API base, like /monitors")
 			}
