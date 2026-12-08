@@ -19,6 +19,8 @@ func reportsHarness(t *testing.T) *harness {
 		"/reports/alarm":                           "report_alarms.json",
 		"/reports/alarm/113770000021689043":        "report_alarm_monitor.json",
 		"/reports/log_reports/726000000002465":     "log_report_period.json",
+		"/reports/log_reports/726000000002466":     "log_report_locations.json",
+		"/location_template":                       "location_template.json",
 	} {
 		h.routes[path] = docFixture(t, f)
 	}
@@ -28,7 +30,14 @@ func reportsHarness(t *testing.T) *harness {
 func lastQuery(t *testing.T, h *harness) url.Values {
 	t.Helper()
 	reqs := h.requests()
-	u, err := url.Parse(reqs[len(reqs)-1].URL)
+	last := reqs[len(reqs)-1].URL
+	for i := len(reqs) - 1; i >= 0; i-- { // skip the location-name lookup
+		if !strings.HasPrefix(reqs[i].URL, "/location_template") {
+			last = reqs[i].URL
+			break
+		}
+	}
+	u, err := url.Parse(last)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -85,8 +94,9 @@ func TestReportsOutagesAndAlarms(t *testing.T) {
 		t.Fatalf("exit %d: %s", code, h.stderr.String())
 	}
 	out := h.json()
-	if len(out["data"].(map[string]any)["outages"].([]any)) != 1 || lastQuery(t, h).Get("period") != "2" {
-		t.Errorf("outages %v", out)
+	q := lastQuery(t, h)
+	if len(out["data"].(map[string]any)["outages"].([]any)) != 1 || q.Get("period") != "50" || q.Get("start_date") == "" || q.Get("end_date") == "" {
+		t.Errorf("outages default should be a window up to now (period 50): %v %v", q, out)
 	}
 
 	if code := h.run("reports", "alarms", "--limit", "2"); code != 0 {

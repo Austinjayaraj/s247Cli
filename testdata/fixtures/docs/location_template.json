@@ -1,0 +1,14 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "locations": [
+      {"location_id": "1", "display_name": "Fremont-CA - US", "city_name": "Fremont-CA", "city_short": "FMT", "country_name": "United States", "continent": "North America", "use_ipv6": true},
+      {"location_id": "14", "display_name": "Shanghai - CHN", "city_name": "Shanghai", "city_short": "SHA", "country_name": "China", "continent": "Asia", "use_ipv6": false}
+    ],
+    "onpremise_pollers": [
+      {"probe_info": "-", "display_name": "ONPREMISE_POLLER", "location_id": "170000000000000003"}
+    ],
+    "mobile_pollers": []
+  }
+}

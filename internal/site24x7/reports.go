@@ -275,7 +275,8 @@ func ParseOutages(raw json.RawMessage) (OutageReport, error) {
 type PollLog struct {
 	Time       string            `json:"time" yaml:"time"`
 	Up         bool              `json:"up" yaml:"up"`
-	LocationID string            `json:"location_id,omitempty" yaml:"location_id,omitempty"`
+	Location   string            `json:"location,omitempty" yaml:"location,omitempty"`       // name, when known
+	LocationID string            `json:"location_id,omitempty" yaml:"location_id,omitempty"` // only when the name is unknown
 	ResponseMS *float64          `json:"response_ms,omitempty" yaml:"response_ms,omitempty"`
 	Code       string            `json:"response_code,omitempty" yaml:"response_code,omitempty"`
 	Reason     string            `json:"reason,omitempty" yaml:"reason,omitempty"`
@@ -283,7 +284,7 @@ type PollLog struct {
 }
 
 // PollColumns is the table column order for poll logs.
-var PollColumns = []string{"time", "up", "location_id", "response_ms", "response_code", "reason"}
+var PollColumns = []string{"time", "up", "location", "location_id", "response_ms", "response_code", "reason"}
 
 // pollCore are the keys PollLog lifts out; everything else measured goes
 // to Metrics when the caller asks for it.

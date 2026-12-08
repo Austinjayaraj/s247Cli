@@ -63,7 +63,7 @@ S247_ACCESS_TOKEN=$TOKEN S247_DC=in s247cli status
 | `reports performance <id>` | Response time and other metrics (avg, min, max, p95) |
 | `reports outages <id>` | Outages in a window |
 | `reports alarms [id]` | Alarms across all monitors, or for one |
-| `logs monitor <id>` | Poll-by-poll results, newest first (last 30 days only) |
+| `logs monitor <id>` | One row per poll time: how many locations were down, and why (last 30 days only). `--by-location` for per-location rows |
 | `logs search --query ...` | AppLogs search. **Experimental**: the endpoint is not in the API reference |
 | `api <path>` | Any Site24x7 GET endpoint, as an escape hatch |
 | `schema [command]` | Every command, flag, endpoint, scope and output shape, as JSON |
@@ -71,7 +71,7 @@ S247_ACCESS_TOKEN=$TOKEN S247_DC=in s247cli status
 
 Reports take `--period` (`1h 6h 12h 24h 7d 30d 3mo today yesterday this-week last-week
 this-month last-month this-quarter last-quarter this-year last-poll`; default `24h`,
-`7d` for outages) or
+the last 7 days up to now for outages) or
 `--from`/`--to`. Those accept RFC3339, `YYYY-MM-DD` or a relative time such as `2h` or `3d`.
 
 Every command has examples in `--help`.
@@ -80,7 +80,7 @@ Every command has examples in `--help`.
 s247cli status
 s247cli status --status down,critical -o table
 s247cli monitors list --type URL
-s247cli reports availability 355000002275036 --period 7d
+s247cli reports availability 355000002275036 --from 7d
 s247cli dashboards list
 s247cli api /monitors/status/count
 ```
@@ -96,7 +96,8 @@ s247cli api /monitors/status/count
 - JSON is indented by 2 spaces when a person runs it in a terminal (`-o json`), and compact
   when piped or run by an agent. `--pretty` forces indentation. Errors on stderr stay one line.
 - Lists return at most 100 items by default. `meta.truncated` tells you when there were more.
-  Change the cap with `--limit N`, where `0` means no limit. `logs search` is the exception: it takes 1 to 1000.
+  Change the cap with `--limit N`, where `0` means no limit. `meta.total` gives the full count when truncated,
+  and tables end with "showing N of M". `logs search` is the exception: it takes 1 to 1000.
 - `--full`, on `monitors`, `dashboards` and `logs search`, returns the API's own records unchanged
   instead of the compact form.
 - Fields with no value are left out.

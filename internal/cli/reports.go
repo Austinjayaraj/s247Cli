@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"net/url"
 	"strings"
+	"time"
 
 	"github.com/spf13/cobra"
 
@@ -32,6 +33,40 @@ func (p *periodFlags) query(a *app, def string) (url.Values, error) {
 		q.Set(k, v)
 	}
 	return q, nil
+}
+
+// rolling returns the query for a window that ends now: the last d
+// (e.g. "7d") as a custom period. Site24x7's own "Last 7 Days" period ends
+// at midnight, so it misses anything that happened today.
+func (p *periodFlags) rolling(a *app, d string) (url.Values, error) {
+	if p.period != "" || p.from != "" || p.to != "" {
+		return nil, nil
+	}
+	pp := periodFlags{from: d}
+	return pp.query(a, "")
+}
+
+// staleAfter is how far before now a report window may end before s247cli
+// warns that recent data is left out.
+const staleAfter = time.Hour
+
+// warnWindow tells the caller (on stderr) when the report window ends well
+// before now, so "no results" is not mistaken for "nothing happened".
+// Silent when --to was given: an old end is then deliberate.
+func warnWindow(a *app, r *output.Renderer, pf *periodFlags, info site24x7.ReportInfo) {
+	if pf.to != "" || info.To == "" {
+		return
+	}
+	end, err := time.Parse(timeutil.DateLayout, info.To)
+	if err != nil {
+		return
+	}
+	now := a.deps.Now()
+	if now.Sub(end) < staleAfter {
+		return
+	}
+	msg := fmt.Sprintf("the %q window ends at %s, before now: anything after that is not included. Use --from (e.g. --from 7d) for a window up to now.", info.Period, info.To)
+	r.Notice(map[string]any{"warning": map[string]string{"code": "window_ends_before_now", "message": msg, "window_end": info.To}}, "Warning: "+msg)
 }
 
 const periodHelp = `Time window: --period (default %s) or --from/--to for a custom window.
@@ -102,6 +137,7 @@ availability summary endpoint.
 				return badResponse(err)
 			}
 			r := a.renderer(cmd)
+			warnWindow(a, r, &pf, rep.Report)
 			if r.Format == output.Table {
 				reportHeader(r, rep.Report)
 				s := rep.Summary
@@ -181,6 +217,7 @@ Site24x7 allows only some granularities per period; it rejects the rest.
 				return badResponse(err)
 			}
 			r := a.renderer(cmd)
+			warnWindow(a, r, &pf, rep.Report)
 			if r.Format == output.Table {
 				reportHeader(r, rep.Report)
 				fmt.Fprintln(r.Out)
@@ -210,10 +247,15 @@ func newReportsOutagesCmd(a *app) *cobra.Command {
 Output (JSON):
   {"data":{"report":{...},"outages":[{"id","monitor_id","monitor","type",
    "start","end","duration","reason","comment"}]},"meta":{"count","truncated"}}
-"type" is down, trouble, critical or maintenance. "end" is empty while the
-outage is ongoing.
+"type" is down, trouble, critical or maintenance. For an outage still in
+progress, "end" is the end of the window.
 
-`+periodHelp, "7d", strings.Join(timeutil.Names(), ", ")),
+With no window flag, the window is the last 7 days up to now, so an outage
+in progress today is included. (--period 7d is Site24x7's "Last 7 days",
+which ends at midnight and leaves today out.) A JSON warning goes to stderr
+when the window ends more than an hour before now.
+
+`+periodHelp, "the last 7 days up to now", strings.Join(timeutil.Names(), ", ")),
 		Example: `  s247cli reports outages 355000002275036
   s247cli reports outages 355000002275036 --period 30d -o table`,
 		Args: cobra.ExactArgs(1),
@@ -221,10 +263,10 @@ outage is ongoing.
 			if err := checkID("monitor_id", args[0]); err != nil {
 				return err
 			}
-			return runOutages(cmd, a, &pf, "/reports/outage/"+args[0], "7d", limit)
+			return runOutages(cmd, a, &pf, "/reports/outage/"+args[0], "7d", "7d", limit)
 		},
 	}
-	pf.add(cmd, "7d")
+	pf.add(cmd, "last 7 days up to now")
 	cmd.Flags().IntVar(&limit, "limit", 100, "at most this many outages (0 = no limit)")
 	return apiDoc(cmd, scopeReports, "2.0", `{"data":{"report":{"monitor_id","monitor","type","period","from","to"},"outages":[{"id","monitor_id","monitor","type","start","end","duration","reason","comment"}]},"meta":{"count","truncated"}}`, "GET /reports/outage/{id}")
 }
@@ -256,7 +298,7 @@ Output (JSON): same shape as "reports outages", plus "summary" for one monitor.
 				}
 				path += "/" + args[0]
 			}
-			return runOutages(cmd, a, &pf, path, "24h", limit)
+			return runOutages(cmd, a, &pf, path, "24h", "", limit)
 		},
 	}
 	pf.add(cmd, "24h")
@@ -264,8 +306,17 @@ Output (JSON): same shape as "reports outages", plus "summary" for one monitor.
 	return apiDoc(cmd, scopeReports, "2.0", `{"data":{"report":{"monitor_id","monitor","type","period","from","to"},"outages":[{"id","monitor_id","monitor","type","start","end","duration","reason","comment"}],"summary":{...}},"meta":{"count","truncated"}}; "summary" only with a monitor_id`, "GET /reports/alarm", "GET /reports/alarm/{id}")
 }
 
-func runOutages(cmd *cobra.Command, a *app, pf *periodFlags, path, def string, limit int) error {
-	q, err := pf.query(a, def)
+// runOutages serves "reports outages" and "reports alarms". rollingDef, if
+// set, is the default window ending now (used when no window flag is given).
+func runOutages(cmd *cobra.Command, a *app, pf *periodFlags, path, def, rollingDef string, limit int) error {
+	var q url.Values
+	var err error
+	if rollingDef != "" {
+		q, err = pf.rolling(a, rollingDef)
+	}
+	if q == nil && err == nil {
+		q, err = pf.query(a, def)
+	}
 	if err != nil {
 		return err
 	}
@@ -280,6 +331,7 @@ func runOutages(cmd *cobra.Command, a *app, pf *periodFlags, path, def string, l
 	var meta *output.Meta
 	rep.Outages, meta = limitList(rep.Outages, limit)
 	r := a.renderer(cmd)
+	warnWindow(a, r, pf, rep.Report)
 	if r.Format == output.Table {
 		reportHeader(r, rep.Report)
 		if rep.Summary != nil {

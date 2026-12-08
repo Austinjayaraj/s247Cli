@@ -55,8 +55,8 @@
             "attributeName": "TOTAL_ROUTES",
             "attribute_key": "total_routes",
             "attribute_label": "Total Routes",
-            "attribute_value": 366,
-            "last_polled_time": "2026-12-08T16:52:10+0530",
+            "attribute_value": 365,
+            "last_polled_time": "2026-12-08T19:21:06+0530",
             "monitor_id": "100000000000000004",
             "monitor_type": "BGP",
             "name": "monitor-2",
@@ -79,49 +79,49 @@
             "attributeName": "RESPONSETIME",
             "attribute_key": "response_time",
             "attribute_label": "Response Time",
-            "attribute_value": 5,
-            "last_polled_time": "2026-12-08T16:52:00+0530",
+            "attribute_value": 4,
+            "last_polled_time": "2026-12-08T19:24:28+0530",
             "locations": [
               {
                 "attribute_value": 46,
-                "last_polled_time": "2026-12-08T16:52:00+0530",
+                "last_polled_time": "2026-12-08T19:24:28+0530",
                 "location_name": "Tel Aviv - IL",
                 "status": 1
               },
               {
-                "attribute_value": 7,
-                "last_polled_time": "2026-12-08T16:52:00+0530",
+                "attribute_value": 6,
+                "last_polled_time": "2026-12-08T19:24:28+0530",
                 "location_name": "Tokyo - JP",
                 "status": 1
               },
               {
-                "attribute_value": 5,
-                "last_polled_time": "2026-12-08T16:52:00+0530",
+                "attribute_value": 4,
+                "last_polled_time": "2026-12-08T19:24:28+0530",
                 "location_name": "Seoul - SK",
                 "primary_location": true,
                 "status": 1
               },
               {
                 "attribute_value": 18,
-                "last_polled_time": "2026-12-08T16:52:00+0530",
+                "last_polled_time": "2026-12-08T19:24:28+0530",
                 "location_name": "Hyderabad - IN",
                 "status": 1
               },
               {
-                "attribute_value": 8,
-                "last_polled_time": "2026-12-08T16:52:00+0530",
+                "attribute_value": 2,
+                "last_polled_time": "2026-12-08T19:24:28+0530",
                 "location_name": "Taipei - TW",
                 "status": 1
               },
               {
-                "attribute_value": 35,
-                "last_polled_time": "2026-12-08T16:52:00+0530",
+                "attribute_value": 7,
+                "last_polled_time": "2026-12-08T19:24:28+0530",
                 "location_name": "New Delhi - IN",
                 "status": 1
               },
               {
-                "attribute_value": 33,
-                "last_polled_time": "2026-12-08T16:52:00+0530",
+                "attribute_value": 35,
+                "last_polled_time": "2026-12-08T19:24:28+0530",
                 "location_name": "Kolkata - IN",
                 "status": 1
               }
@@ -135,165 +135,57 @@
           {
             "attributeName": "RESPONSETIME",
             "attribute_key": "response_time",
-            "attribute_label": "Page Load Time",
-            "attribute_value": 11991,
-            "last_polled_time": "2026-12-08T16:51:07+0530",
+            "attribute_label": "Response Time",
+            "attribute_value": 74,
+            "last_polled_time": "2026-12-08T19:24:34+0530",
             "locations": [
               {
-                "attribute_value": "-",
-                "last_polled_time": "2026-12-08T16:51:07+0530",
+                "attribute_value": 425,
+                "last_polled_time": "2026-12-08T19:24:34+0530",
                 "location_name": "Tel Aviv - IL",
-                "status": 0
+                "status": 1
               },
               {
-                "last_polled_time": "2026-12-08T16:45:25+0530",
+                "attribute_value": 70,
+                "last_polled_time": "2026-12-08T19:24:34+0530",
                 "location_name": "Tokyo - JP",
                 "status": 1
               },
               {
-                "attribute_value": 11991,
-                "last_polled_time": "2026-12-08T16:51:07+0530",
+                "attribute_value": 74,
+                "last_polled_time": "2026-12-08T19:24:34+0530",
                 "location_name": "Seoul - SK",
                 "primary_location": true,
                 "status": 1
               },
               {
-                "last_polled_time": "2026-12-08T16:45:25+0530",
+                "attribute_value": 1644,
+                "last_polled_time": "2026-12-08T19:24:34+0530",
                 "location_name": "Hyderabad - IN",
                 "status": 1
               },
               {
-                "last_polled_time": "2026-12-08T16:45:25+0530",
+                "attribute_value": 235,
+                "last_polled_time": "2026-12-08T19:24:34+0530",
                 "location_name": "Taipei - TW",
                 "status": 1
               },
               {
-                "location_name": "New Delhi - IN"
+                "attribute_value": 384,
+                "last_polled_time": "2026-12-08T19:24:34+0530",
+                "location_name": "New Delhi - IN",
+                "status": 1
               },
               {
-                "attribute_value": 1502,
-                "last_polled_time": "2026-12-08T16:51:07+0530",
+                "attribute_value": 390,
+                "last_polled_time": "2026-12-08T19:24:34+0530",
                 "location_name": "Kolkata - IN",
                 "status": 1
               }
             ],
             "monitor_id": "100000000000000007",
-            "monitor_type": "HOMEPAGE",
-            "name": "monitor-5",
-            "status": 1,
-            "unit": "ms"
-          },
-          {
-            "attributeName": "LATENCY",
-            "attribute_key": "latency",
-            "attribute_label": "Latency",
-            "attribute_value": "-",
-            "last_polled_time": "2026-12-08T16:53:40+0530",
-            "locations": [
-              {
-                "attribute_value": "-",
-                "last_polled_time": "2026-12-08T16:53:40+0530",
-                "location_name": "Tel Aviv - IL",
-                "status": 1
-              },
-              {
-                "attribute_value": "-",
-                "last_polled_time": "2026-12-08T16:53:40+0530",
-                "location_name": "Tokyo - JP",
-                "status": 1
-              },
-              {
-                "attribute_value": "-",
-                "last_polled_time": "2026-12-08T16:53:40+0530",
-                "location_name": "Seoul - SK",
-                "primary_location": true,
-                "status": 1
-              },
-              {
-                "attribute_value": "-",
-                "last_polled_time": "2026-12-08T16:53:40+0530",
-                "location_name": "Hyderabad - IN",
-                "status": 1
-              },
-              {
-                "attribute_value": "-",
-                "last_polled_time": "2026-12-08T16:53:40+0530",
-                "location_name": "Taipei - TW",
-                "status": 1
-              },
-              {
-                "attribute_value": "-",
-                "last_polled_time": "2026-12-08T16:53:40+0530",
-                "location_name": "New Delhi - IN",
-                "status": 1
-              },
-              {
-                "attribute_value": "-",
-                "last_polled_time": "2026-12-08T16:53:40+0530",
-                "location_name": "Kolkata - IN",
-                "status": 1
-              }
-            ],
-            "monitor_id": "100000000000000008",
-            "monitor_type": "ISP",
-            "name": "monitor-6",
-            "status": 1,
-            "unit": "-"
-          },
-          {
-            "attributeName": "RESPONSETIME",
-            "attribute_key": "response_time",
-            "attribute_label": "Response Time",
-            "attribute_value": 32,
-            "last_polled_time": "2026-12-08T16:52:02+0530",
-            "locations": [
-              {
-                "attribute_value": 307,
-                "last_polled_time": "2026-12-08T16:52:02+0530",
-                "location_name": "Tel Aviv - IL",
-                "status": 1
-              },
-              {
-                "attribute_value": 41,
-                "last_polled_time": "2026-12-08T16:52:02+0530",
-                "location_name": "Tokyo - JP",
-                "status": 1
-              },
-              {
-                "attribute_value": 32,
-                "last_polled_time": "2026-12-08T16:52:02+0530",
-                "location_name": "Seoul - SK",
-                "primary_location": true,
-                "status": 1
-              },
-              {
-                "attribute_value": 136,
-                "last_polled_time": "2026-12-08T16:52:02+0530",
-                "location_name": "Hyderabad - IN",
-                "status": 1
-              },
-              {
-                "attribute_value": 140,
-                "last_polled_time": "2026-12-08T16:52:02+0530",
-                "location_name": "Taipei - TW",
-                "status": 1
-              },
-              {
-                "attribute_value": 184,
-                "last_polled_time": "2026-12-08T16:52:02+0530",
-                "location_name": "New Delhi - IN",
-                "status": 1
-              },
-              {
-                "attribute_value": 253,
-                "last_polled_time": "2026-12-08T16:52:02+0530",
-                "location_name": "Kolkata - IN",
-                "status": 1
-              }
-            ],
-            "monitor_id": "100000000000000009",
             "monitor_type": "URL",
-            "name": "monitor-7",
+            "name": "monitor-5",
             "status": 1,
             "unit": "ms"
           }
@@ -301,66 +193,80 @@
         "status": 1
       },
       {
-        "group_id": "100000000000000010",
+        "group_id": "100000000000000008",
         "group_name": "group-3",
         "monitors": [
           {
             "attributeName": "RESPONSETIME",
             "attribute_key": "response_time",
             "attribute_label": "Page Load Time",
-            "attribute_value": 9139,
+            "attribute_value": 621,
             "down_reason": "The site did not respond within 15 secs.",
-            "downtime_millis": "2158869",
-            "duration": "35 Mins 58 Secs",
-            "last_polled_time": "2026-12-08T16:36:02+0530",
+            "downtime_millis": "11303927",
+            "duration": "3 Hrs 8 Mins ",
+            "last_polled_time": "2026-12-08T19:12:11+0530",
             "locations": [
               {
-                "last_polled_time": "2026-12-08T16:26:49+0530",
+                "attribute_value": "-",
+                "last_polled_time": "2026-12-08T19:12:11+0530",
                 "location_name": "Tel Aviv - IL",
                 "status": 0
               },
               {
                 "attribute_value": "-",
-                "last_polled_time": "2026-12-08T16:36:02+0530",
+                "last_polled_time": "2026-12-08T19:12:11+0530",
                 "location_name": "Tokyo - JP",
                 "status": 0
               },
               {
                 "attribute_value": "-",
-                "last_polled_time": "2026-12-08T16:36:02+0530",
+                "last_polled_time": "2026-12-08T19:12:11+0530",
                 "location_name": "Seoul - SK",
                 "primary_location": true,
                 "status": 0
               },
               {
                 "attribute_value": "-",
-                "last_polled_time": "2026-12-08T16:36:02+0530",
+                "last_polled_time": "2026-12-08T19:12:11+0530",
                 "location_name": "Hyderabad - IN",
                 "status": 0
               },
               {
                 "attribute_value": "-",
-                "last_polled_time": "2026-12-08T16:36:02+0530",
+                "last_polled_time": "2026-12-08T19:12:11+0530",
                 "location_name": "Taipei - TW",
                 "status": 0
               },
               {
-                "last_polled_time": "2026-12-08T16:19:23+0530",
+                "last_polled_time": "2026-12-08T19:01:34+0530",
                 "location_name": "New Delhi - IN",
                 "status": 0
               },
               {
-                "last_polled_time": "2026-12-08T16:26:49+0530",
+                "attribute_value": "-",
+                "last_polled_time": "2026-12-08T19:12:11+0530",
                 "location_name": "Kolkata - IN",
                 "status": 0
               }
             ],
-            "monitor_id": "100000000000000011",
+            "monitor_id": "100000000000000009",
             "monitor_type": "HOMEPAGE",
-            "name": "monitor-8",
-            "outage_id": "100000000000000012",
+            "name": "monitor-6",
+            "outage_id": "100000000000000010",
             "status": 0,
             "unit": "ms"
+          },
+          {
+            "attributeName": "RESPONSETIME",
+            "attribute_key": "number_of_days_to_expire",
+            "attribute_label": "Days Left for Expiry",
+            "attribute_value": 247,
+            "last_polled_time": "2026-12-08T16:19:52+0530",
+            "monitor_id": "100000000000000011",
+            "monitor_type": "DOMAINEXPIRY",
+            "name": "monitor-7",
+            "status": 1,
+            "unit": "day(s)"
           }
         ],
         "status": 0
@@ -370,7 +276,7 @@
       {
         "attributeName": "RESPONSETIME",
         "down_reason": "Unable to resolve the IP address for the configured domain name \"nonexistent.invalid\".",
-        "last_polled_time": "2026-12-08T16:24:49+0530",
+        "last_polled_time": "2026-12-08T17:24:50+0530",
         "locations": [
           {
             "location_name": "Tel Aviv - IL"
@@ -379,7 +285,7 @@
             "location_name": "Tokyo - JP"
           },
           {
-            "last_polled_time": "2026-12-08T16:24:49+0530",
+            "last_polled_time": "2026-12-08T17:24:50+0530",
             "location_name": "Seoul - SK",
             "primary_location": true,
             "status": 10
@@ -397,9 +303,9 @@
             "location_name": "Kolkata - IN"
           }
         ],
-        "monitor_id": "100000000000000013",
+        "monitor_id": "100000000000000012",
         "monitor_type": "SSL_CERT",
-        "name": "monitor-9",
+        "name": "monitor-8",
         "status": 10
       },
       {
@@ -407,7 +313,7 @@
         "last_polled_time": "2026-12-08T16:19:26+0530",
         "locations": [
           {
-            "last_polled_time": "2026-12-08T16:25:20+0530",
+            "last_polled_time": "2026-12-08T17:25:28+0530",
             "location_name": "Tel Aviv - IL",
             "status": 10
           },
@@ -443,9 +349,9 @@
             "status": 9
           }
         ],
-        "monitor_id": "100000000000000014",
+        "monitor_id": "100000000000000013",
         "monitor_type": "URL",
-        "name": "monitor-10",
+        "name": "monitor-9",
         "status": 10
       }
     ]

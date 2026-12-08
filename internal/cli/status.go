@@ -28,6 +28,7 @@ func checkID(kind, id string) error {
 func limitList[T any](list []T, n int) ([]T, *output.Meta) {
 	meta := &output.Meta{Count: len(list)}
 	if n > 0 && len(list) > n {
+		meta.Total = len(list)
 		list = list[:n]
 		meta.Count = n
 		meta.Truncated = true
@@ -141,7 +142,21 @@ API: GET /monitors/status/count, /current_status, /current_status/{id},
 					return err
 				}
 				ms := site24x7.MonitorStatusFrom(rec)
-				return r.Write(ms, nil, "id", "name", "type", "status", "metric", "value", "reason", "duration", "last_polled", "tags", "locations")
+				cols := []string{"id", "name", "type", "status", "metric", "value", "reason", "duration", "last_polled", "tags"}
+				if r.Format != output.Table {
+					return r.Write(ms, nil, append(cols, "locations")...)
+				}
+				// Table: the monitor as key/value lines, then one line per location.
+				locs := ms.Locations
+				ms.Locations = nil
+				if err := r.Write(ms, nil, cols...); err != nil {
+					return err
+				}
+				if len(locs) == 0 {
+					return nil
+				}
+				fmt.Fprintln(r.Out)
+				return r.Write(locs, nil, "name", "status", "value", "last_polled")
 
 			case group != "":
 				if err := checkID("--group", group); err != nil {
@@ -175,13 +190,18 @@ API: GET /monitors/status/count, /current_status, /current_status/{id},
 				if err != nil {
 					return err
 				}
+				counts := site24x7.CountsOf(cs.Monitors)
 				list := statusFilter(cs.Monitors, ids)
 				site24x7.SortByStatus(list)
 				list, meta := limitList(list, limit)
 				if list == nil {
 					list = []site24x7.MonitorStatus{}
 				}
-				return r.Write(map[string]any{"type": t, "monitors": list}, meta, "type", "monitors")
+				if r.Format == output.Table {
+					fmt.Fprintf(r.Out, "type %s  %s\n\n", t, countsLine(counts))
+					return r.Write(list, meta, site24x7.StatusColumns...)
+				}
+				return r.Write(map[string]any{"type": t, "counts": counts, "monitors": list}, meta)
 			}
 
 			// Overview.
@@ -221,8 +241,7 @@ API: GET /monitors/status/count, /current_status, /current_status/{id},
 				list = []site24x7.MonitorStatus{}
 			}
 			if r.Format == output.Table {
-				fmt.Fprintf(r.Out, "total %d  up %d  down %d  critical %d  trouble %d  maintenance %d  suspended %d  config_error %d\n\n",
-					counts.Total, counts.Up, counts.Down, counts.Critical, counts.Trouble, counts.Maintenance, counts.Suspended, counts.ConfigurationError)
+				fmt.Fprintf(r.Out, "%s\n\n", countsLine(counts))
 				if len(list) == 0 && !all && statuses == "" {
 					fmt.Fprintln(r.Out, "No monitors need attention.")
 					return nil
@@ -238,7 +257,7 @@ API: GET /monitors/status/count, /current_status, /current_status/{id},
 	f.StringVar(&mtype, "type", "", "only this monitor type (e.g. URL, SERVER, DNS)")
 	f.StringVar(&group, "group", "", "status of one monitor group (numeric group ID)")
 	f.IntVar(&limit, "limit", 100, "at most this many monitors (0 = no limit)")
-	return apiDoc(cmd, scopeReports, "2.0", `{"data":{"counts":{"total","up","down",...},"monitors":[{"id","name","type","status","value","reason","duration","last_polled"}]},"meta":{"count","truncated"}}; one monitor adds "locations"; --group returns {"id","name","status","monitors":[...]}`, "GET /monitors/status/count", "GET /current_status", "GET /current_status/{id}", "GET /current_status/group/{id}", "GET /current_status/type/{type}")
+	return apiDoc(cmd, scopeReports, "2.0", `{"data":{"counts":{"total","up","down",...},"monitors":[{"id","name","type","status","value","reason","duration","last_polled"}]},"meta":{"count","truncated"}}; one monitor adds "locations"; --group returns {"id","name","status","monitors":[...]}; --type returns {"type","counts","monitors":[...]}`, "GET /monitors/status/count", "GET /current_status", "GET /current_status/{id}", "GET /current_status/group/{id}", "GET /current_status/type/{type}")
 }
 
 func containsInt(list []int, v int) bool {
@@ -248,4 +267,10 @@ func containsInt(list []int, v int) bool {
 		}
 	}
 	return false
+}
+
+// countsLine is the one-line status summary printed above status tables.
+func countsLine(c site24x7.Counts) string {
+	return fmt.Sprintf("total %d  up %d  down %d  critical %d  trouble %d  maintenance %d  suspended %d  config_error %d",
+		c.Total, c.Up, c.Down, c.Critical, c.Trouble, c.Maintenance, c.Suspended, c.ConfigurationError)
 }

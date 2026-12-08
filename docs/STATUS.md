@@ -11,9 +11,24 @@ Branch: `jonny` only. Commit and push each finished piece there; never force-pus
 - M2 status + monitors: done. `status`, `monitors list|get`, `monitors groups list|get`, `api`.
 - M3 reports + logs: done (ddf90bf). `reports availability|performance|outages|alarms`,
   `logs monitor`, `logs search` (EXPERIMENTAL).
-- M4: done, not yet committed. `dashboards list|get` (Operations Dashboards), `schema`,
+- M4: done (cf0de0d). `dashboards list|get` (Operations Dashboards), `schema`,
   README.md, AGENTS.md, SKILL.md, `scripts/agent-test.sh`, GET-only guard tests.
   Details: `testdata/docs/m4_endpoints.md`.
+- Fixes from manual testing (2026-12-08, uncommitted):
+  - `reports outages` defaults to a rolling 7 days up to now (custom period 50), because
+    `--period 7d` is Site24x7's "Last 7 days (till yesterday)" and hid a monitor that was down
+    today. Every report command warns on stderr (`window_ends_before_now`) when the window ends
+    over an hour before now, unless `--to` was given. Alarms, availability and performance default
+    to "Last 24 Hours", which ends now.
+  - Tables: `status <id>` shows one row per location; `status --type` shows rows plus the
+    counts line (JSON gains `counts`). No raw JSON in tables.
+  - `logs monitor` groups by poll time: `{"time","status","locations","down","down_at",
+    "response_ms","reasons"}`, about 5x smaller live. Location names come from
+    `GET /location_template` (Admin.Read); IDs show if that call fails. `--by-location` keeps
+    the per-location rows (named), and `--metrics` implies it.
+  - Truncated tables end with "showing N of M, use --limit 0 for all"; JSON `meta` adds
+    `total` when truncated.
+  - GoReleaser stamps `version`, `commit` and `date` via ldflags into `internal/cli`.
 
 ## Decisions and why
 - GET only, ever. The `api` escape hatch rejects `://` and `..`, and IDs must be numeric, so input never changes the path.
@@ -43,6 +58,11 @@ Branch: `jonny` only. Commit and push each finished piece there; never force-pus
   `dashboard_viewid` strings. With `selection_type` 0, live omits the monitors/groups keys.
 - Device flow (IN): Zoho returns `verification_uri_complete` with the code in `devcode`
   (base64), so the page asks for no code. The prompt says so (`code_in_url` in agent JSON).
+- Report periods: "Last 7 Days" (2) and "Last 30 Days" (5) end at midnight (live label
+  "Last 7 days (till yesterday)"); "Last 24 Hours" (1) ends now.
+- An ongoing outage's `end_time` is the window end, not empty.
+- `GET /location_template` maps `location_id` to `display_name` (locations, on-premise and
+  mobile pollers). Log reports carry only IDs.
 - Get Alarms is `/reports/alarm`. The docs heading says `/reports/alarms`, which returns Invalid URL.
 - Log reports: live uses `collection_time`/`con_time`; the docs say `collectiontime`/`connection_time`.
   Values are strings; only the last 30 days are kept.

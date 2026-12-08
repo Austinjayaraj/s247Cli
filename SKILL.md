@@ -51,8 +51,8 @@ If the user asks for a change, tell them to make it in the Site24x7 web console.
 | All URL monitors | `s247cli monitors list --type URL` |
 | A monitor's settings | `s247cli monitors get <id or exact name>` |
 | A group's monitors and status | `s247cli monitors groups list`, then `s247cli status --group <group_id>` |
-| Uptime of X over the last 7 days | `s247cli reports availability <id> --period 7d` |
-| Which locations fail most | `s247cli reports availability <id> --period 7d --locations` |
+| Uptime of X over the last 7 days | `s247cli reports availability <id> --from 7d` (up to now) |
+| Which locations fail most | `s247cli reports availability <id> --from 7d --locations` |
 | Response time trend | `s247cli reports performance <id> --period 24h --granularity hourly` |
 | Outages last month | `s247cli reports outages <id> --period last-month` |
 | Alarms today, all monitors | `s247cli reports alarms --period today` |
@@ -66,7 +66,10 @@ If the user asks for a change, tell them to make it in the Site24x7 web console.
 - Time windows: `--period` takes `1h 6h 12h 24h 7d 30d 3mo today yesterday this-week last-week
   this-month last-month this-quarter last-quarter this-year last-poll`. `--from`/`--to` take
   RFC3339, `YYYY-MM-DD`, or a relative time such as `2h` or `3d`.
-- `logs monitor` only covers the last 30 days.
+- `logs monitor` only covers the last 30 days. It returns one row per poll time; add
+  `--by-location` only when you need each location's result.
+- If stderr has a `window_ends_before_now` warning, the report window stopped before now
+  (e.g. `--period 7d` ends at midnight). Re-run with `--from 7d` before saying nothing happened.
 - `logs search` (AppLogs) is EXPERIMENTAL: its endpoint is not in the Site24x7 API reference.
   Say so when you use its results.
 - `dashboards` leaves out share links on purpose. `--full` includes them. Do not paste them

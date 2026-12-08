@@ -410,3 +410,30 @@ func SortByStatus(ms []MonitorStatus) {
 		return strings.ToLower(ms[i].Name) < strings.ToLower(ms[j].Name)
 	})
 }
+
+// CountsOf tallies monitors by status, for views where the API gives no
+// counts (e.g. one monitor type).
+func CountsOf(ms []MonitorStatus) Counts {
+	c := Counts{Total: len(ms)}
+	for _, m := range ms {
+		switch m.Status {
+		case "up":
+			c.Up++
+		case "down":
+			c.Down++
+		case "trouble":
+			c.Trouble++
+		case "critical":
+			c.Critical++
+		case "maintenance":
+			c.Maintenance++
+		case "suspended":
+			c.Suspended++
+		case "discovery":
+			c.Discovery++
+		case "configuration_error":
+			c.ConfigurationError++
+		}
+	}
+	return c
+}

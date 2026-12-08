@@ -1,0 +1,17 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "report": [
+      {"collection_time": "2026-12-08T10:00:00+0530", "availability": "1", "location_id": "1", "response_time": "100", "reason": "-"},
+      {"collection_time": "2026-12-08T10:00:00+0530", "availability": "1", "location_id": "14", "response_time": "300", "reason": "-"},
+      {"collection_time": "2026-12-08T10:05:00+0530", "availability": "0", "location_id": "1", "response_time": "-", "reason": "Connection timed out"},
+      {"collection_time": "2026-12-08T10:05:00+0530", "availability": "1", "location_id": "14", "response_time": "200", "reason": "-"},
+      {"collection_time": "2026-12-08T10:10:00+0530", "availability": "0", "location_id": "1", "response_time": "-", "reason": "Connection timed out"},
+      {"collection_time": "2026-12-08T10:10:00+0530", "availability": "0", "location_id": "99", "response_time": "-", "reason": "DNS failure"}
+    ],
+    "headers": {},
+    "hide": [],
+    "static_col": ["collection_time", "availability", "location_id"]
+  }
+}

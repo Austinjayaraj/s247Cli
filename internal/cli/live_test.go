@@ -99,6 +99,8 @@ func liveReports(t *testing.T, id string) {
 		{"reports", "alarms", id},
 		{"logs", "monitor", id, "--limit", "5"},
 		{"logs", "monitor", id, "--from", "6h", "--metrics", "--limit", "5"},
+		{"logs", "monitor", id, "--by-location", "--limit", "5"},
+		{"reports", "outages", id, "--period", "7d"},
 	} {
 		code, doc, stderr := liveRun(t, args...)
 		if code != 0 {
@@ -116,12 +118,13 @@ func liveReports(t *testing.T, id string) {
 func record(t *testing.T, monitors []any) {
 	t.Helper()
 	paths := map[string][]string{
-		"status_count.json":    {"/monitors/status/count"},
-		"current_status.json":  {"/current_status"},
-		"monitors.json":        {"/monitors"},
-		"monitor_groups.json":  {"/monitor_groups"},
-		"report_alarms.json":   {"/reports/alarm", "-q", "period=1"},
-		"dashboard_views.json": {"/dashboard_views"},
+		"status_count.json":      {"/monitors/status/count"},
+		"current_status.json":    {"/current_status"},
+		"monitors.json":          {"/monitors"},
+		"monitor_groups.json":    {"/monitor_groups"},
+		"report_alarms.json":     {"/reports/alarm", "-q", "period=1"},
+		"dashboard_views.json":   {"/dashboard_views"},
+		"location_template.json": {"/location_template"},
 	}
 	if len(monitors) > 0 {
 		id := monitors[0].(map[string]any)["id"].(string)

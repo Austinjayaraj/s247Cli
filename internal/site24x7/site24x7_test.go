@@ -227,7 +227,7 @@ func TestRecordedFixturesParse(t *testing.T) {
 		t.Fatalf("monitors: %d (counts say %d), %v", len(ms), counts.Total, err)
 	}
 	for _, m := range ms {
-		if m.ID == "" || m.Name == "" || m.Type == "" || m.State != "active" {
+		if m.ID == "" || m.Name == "" || m.Type == "" || (m.State != "active" && m.State != "suspended") {
 			t.Errorf("incomplete monitor %+v", m)
 		}
 	}
@@ -267,5 +267,41 @@ func TestRecordedFixturesParse(t *testing.T) {
 	polls, err := ParseLogReport(read("log_report.json"), true)
 	if err != nil || len(polls) == 0 || polls[0].Time == "" || polls[0].LocationID == "" {
 		t.Errorf("log report %+v %v", polls, err)
+	}
+}
+
+func TestGroupPolls(t *testing.T) {
+	f := func(v float64) *float64 { return &v }
+	polls := []PollLog{
+		{Time: "t1", Up: true, Location: "A", ResponseMS: f(100)},
+		{Time: "t1", Up: true, Location: "B", ResponseMS: f(301)},
+		{Time: "t2", Up: false, Location: "A", Reason: "timeout"},
+		{Time: "t2", Up: true, Location: "B", ResponseMS: f(50)},
+		{Time: "t3", Up: false, LocationID: "9", Reason: "timeout"},
+		{Time: "t3", Up: false, Location: "B", Reason: "timeout"},
+	}
+	g := GroupPolls(polls)
+	if len(g) != 3 || g[0].Time != "t3" {
+		t.Fatalf("order %v", g)
+	}
+	if g[0].Status != "down" || g[0].Down != 2 || g[0].DownAt != nil || len(g[0].Reasons) != 1 {
+		t.Errorf("t3 %+v", g[0])
+	}
+	if g[1].Status != "partial" || len(g[1].DownAt) != 1 || g[1].DownAt[0] != "A" || *g[1].ResponseMS != 50 {
+		t.Errorf("t2 %+v", g[1])
+	}
+	if g[2].Status != "up" || *g[2].ResponseMS != 201 || g[2].Locations != 2 {
+		t.Errorf("t1 %+v", g[2])
+	}
+}
+
+func TestParseLocationNamesAndCountsOf(t *testing.T) {
+	names, err := ParseLocationNames([]byte(`{"locations":[{"location_id":"1","display_name":"Fremont"}],"onpremise_pollers":[{"location_id":"7","display_name":"Office"}],"mobile_pollers":[]}`))
+	if err != nil || names["1"] != "Fremont" || names["7"] != "Office" {
+		t.Errorf("%v %v", names, err)
+	}
+	c := CountsOf([]MonitorStatus{{Status: "up"}, {Status: "down"}, {Status: "down"}, {Status: "suspended"}})
+	if c.Total != 4 || c.Up != 1 || c.Down != 2 || c.Suspended != 1 {
+		t.Errorf("%+v", c)
 	}
 }

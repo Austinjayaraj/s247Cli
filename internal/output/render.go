@@ -47,6 +47,25 @@ func Resolve(flag string, env func(string) string, isTTY bool, agent string) (st
 type Meta struct {
 	Count     int  `json:"count" yaml:"count"`
 	Truncated bool `json:"truncated" yaml:"truncated"`
+	// Total is how many there were before the limit; set only when truncated.
+	Total int `json:"total,omitempty" yaml:"total,omitempty"`
+	// Hint replaces the footer's "use --limit 0 for all" advice (tables only).
+	Hint string `json:"-" yaml:"-"`
+}
+
+// footer is the line printed under a truncated table.
+func (m *Meta) footer() string {
+	if m == nil || !m.Truncated {
+		return ""
+	}
+	hint := m.Hint
+	if hint == "" {
+		hint = "use --limit 0 for all"
+	}
+	if m.Total > m.Count {
+		return fmt.Sprintf("showing %d of %d, %s", m.Count, m.Total, hint)
+	}
+	return fmt.Sprintf("showing %d, more available; %s", m.Count, hint)
 }
 
 // Envelope is the single JSON document written to stdout on success.
@@ -84,7 +103,14 @@ func (r *Renderer) Write(data any, meta *Meta, columns ...string) error {
 		}
 		return enc.Close()
 	case Table:
-		return writeTable(r.Out, toPlain(data), columns)
+		if err := writeTable(r.Out, toPlain(data), columns); err != nil {
+			return err
+		}
+		if f := meta.footer(); f != "" {
+			_, err := fmt.Fprintf(r.Out, "\n%s\n", f)
+			return err
+		}
+		return nil
 	default:
 		var b []byte
 		var err error

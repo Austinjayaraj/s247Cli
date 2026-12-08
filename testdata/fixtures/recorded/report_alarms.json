@@ -1,52 +1,52 @@
 {
   "data": {
     "info": {
-      "end_time": "2026-12-08T16:55:23+0530",
-      "formatted_end_time": "December 8, 2026, 4:55 PM IST",
-      "formatted_generated_time": "December 8, 2026, 4:55 PM IST",
-      "formatted_start_time": "December 7, 2026, 4:55 PM IST",
-      "generated_time": "2026-12-08T16:55:23+0530",
+      "end_time": "2026-12-08T19:27:50+0530",
+      "formatted_end_time": "December 8, 2026, 7:27 PM IST",
+      "formatted_generated_time": "December 8, 2026, 7:27 PM IST",
+      "formatted_start_time": "December 7, 2026, 7:27 PM IST",
+      "generated_time": "2026-12-08T19:27:50+0530",
       "period": 1,
       "period_name": "Last 24 Hours",
       "report_name": "Server - Resources Report",
       "report_type": 31,
       "resource_type": 2,
       "resource_type_name": "Monitor",
-      "start_time": "2026-12-07T16:55:23+0530"
+      "start_time": "2026-12-07T19:27:50+0530"
     },
     "outage_details": [
       {
-        "display_name": "monitor-5",
-        "monitor_id": "100000000000000007",
+        "display_name": "monitor-196",
+        "monitor_id": "100000000000000071",
         "outages": [
           {
             "action_history": [],
-            "duration": "5 Mins 42 Secs",
-            "end_time": "2026-12-08T16:51:07+0530",
+            "duration": "1 Mins 24 Secs",
+            "end_time": "2026-12-08T19:07:17+0530",
             "latest_comment": "-",
-            "outage_duration": "5 Mins 42 Secs",
-            "outage_end_time": "2026-12-08T16:51:07+0530",
-            "outage_id": "100000000000000150",
-            "outage_start_time": "2026-12-08T16:45:25+0530",
-            "reason": "The site did not respond within 15 secs.",
-            "start_time": "2026-12-08T16:45:25+0530",
+            "outage_duration": "1 Mins 24 Secs",
+            "outage_end_time": "2026-12-08T19:07:17+0530",
+            "outage_id": "100000000000000182",
+            "outage_start_time": "2026-12-08T19:05:53+0530",
+            "reason": "BGP Alert - No Route(1)",
+            "start_time": "2026-12-08T19:05:53+0530",
             "status": 1,
             "type": 0
           }
         ]
       },
       {
-        "display_name": "monitor-8",
-        "monitor_id": "100000000000000011",
+        "display_name": "monitor-6",
+        "monitor_id": "100000000000000009",
         "outages": [
           {
             "action_history": [],
-            "duration": "35 Mins 59 Secs",
-            "end_time": "2026-12-08T16:55:23+0530",
+            "duration": "3 Hrs 8 Mins ",
+            "end_time": "2026-12-08T19:27:50+0530",
             "latest_comment": "-",
-            "outage_duration": "35 Mins 59 Secs",
+            "outage_duration": "3 Hrs 8 Mins ",
             "outage_end_time": "Ongoing",
-            "outage_id": "100000000000000012",
+            "outage_id": "100000000000000010",
             "outage_start_time": "2026-12-08T16:19:23+0530",
             "reason": "The site did not respond within 15 secs.",
             "start_time": "2026-12-08T16:19:23+0530",
@@ -56,17 +56,17 @@
         ]
       },
       {
-        "display_name": "monitor-104",
-        "monitor_id": "100000000000000151",
+        "display_name": "monitor-232",
+        "monitor_id": "100000000000000183",
         "outages": [
           {
             "action_history": [],
-            "duration": "20 Mins 57 Secs",
-            "end_time": "2026-12-08T16:55:23+0530",
+            "duration": "2 Hrs 53 Mins ",
+            "end_time": "2026-12-08T19:27:50+0530",
             "latest_comment": "-",
-            "outage_duration": "20 Mins 57 Secs",
+            "outage_duration": "2 Hrs 53 Mins ",
             "outage_end_time": "Ongoing",
-            "outage_id": "100000000000000152",
+            "outage_id": "100000000000000184",
             "outage_start_time": "2026-12-08T16:34:26+0530",
             "reason": "Monitor count based threshold has been changed.",
             "start_time": "2026-12-08T16:34:26+0530",
@@ -76,8 +76,8 @@
         ]
       },
       {
-        "display_name": "monitor-105",
-        "monitor_id": "100000000000000153",
+        "display_name": "monitor-233",
+        "monitor_id": "100000000000000185",
         "outages": [
           {
             "action_history": [],
@@ -86,7 +86,7 @@
             "latest_comment": "-",
             "outage_duration": "0 Mins 37 Secs",
             "outage_end_time": "2026-12-08T16:54:09+0530",
-            "outage_id": "100000000000000154",
+            "outage_id": "100000000000000186",
             "outage_start_time": "2026-12-08T16:53:32+0530",
             "reason": "Monitor count based threshold has been changed.",
             "start_time": "2026-12-08T16:53:32+0530",
@@ -96,17 +96,17 @@
         ]
       },
       {
-        "display_name": "monitor-14",
-        "monitor_id": "100000000000000155",
+        "display_name": "monitor-148",
+        "monitor_id": "100000000000000187",
         "outages": [
           {
             "action_history": [],
-            "duration": "32 Mins 1 Secs",
-            "end_time": "2026-12-08T16:55:23+0530",
+            "duration": "3 Hrs 4 Mins ",
+            "end_time": "2026-12-08T19:27:50+0530",
             "latest_comment": "-",
-            "outage_duration": "32 Mins 1 Secs",
+            "outage_duration": "3 Hrs 4 Mins ",
             "outage_end_time": "Ongoing",
-            "outage_id": "100000000000000156",
+            "outage_id": "100000000000000188",
             "outage_start_time": "2026-12-08T16:23:22+0530",
             "reason": "Monitor count based threshold has been changed.",
             "start_time": "2026-12-08T16:23:22+0530",
@@ -118,15 +118,15 @@
     ],
     "summary_details": {
       "alarm_count": 5,
-      "availability_duration": "2 days 14 Hrs 57 Mins ",
-      "availability_percentage": 97.539,
+      "availability_duration": "11 days 3 Hrs 51 Mins ",
+      "availability_percentage": 96.701,
       "down_count": 5,
-      "downtime_duration": "1 Hrs 35 Mins ",
-      "downtime_percentage": 2.461,
+      "downtime_duration": "9 Hrs 8 Mins ",
+      "downtime_percentage": 3.299,
       "maintenance_duration": "0 Mins 0 Secs",
       "maintenance_percentage": 0,
-      "mtbf": "12 Hrs 35 Mins ",
-      "mttr": "19 Mins 3 Secs",
+      "mtbf": "2 days 5 Hrs 34 Mins ",
+      "mttr": "1 Hrs 50 Mins ",
       "unmanaged_duration": "0 Mins 0 Secs",
       "unmanaged_percentage": 0
     }

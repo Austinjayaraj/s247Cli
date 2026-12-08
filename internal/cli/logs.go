@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"context"
 	"fmt"
 	"net/url"
 	"strconv"
@@ -35,22 +36,31 @@ func newLogsMonitorCmd(a *app) *cobra.Command {
 		date, from, to string
 		limit          int
 		metrics, down  bool
+		byLocation     bool
 	)
 	cmd := &cobra.Command{
 		Use:   "monitor <monitor_id>",
 		Short: "Poll-by-poll log of one monitor, newest first",
-		Long: `Each poll of one monitor: time, up/down, location, response time, code and
-reason, newest first. Only the last 30 days are kept by Site24x7.
+		Long: `The polls of one monitor, newest first: one row per poll time, across all
+the locations that checked then. Only the last 30 days are kept by Site24x7.
 
 Output (JSON):
-  {"data":[{"time","up","location_id","response_ms","response_code",
-   "reason"}],"meta":{"count","truncated"}}
---metrics adds the other per-poll measurements (dns_time, ssl_time, ...) as
-"metrics":{...}. --down keeps only failed polls.
+  {"data":[{"time","status","locations","down","down_at","response_ms",
+   "reasons"}],"meta":{"count","truncated"}}
+"status" is up, down (every location) or partial; "down_at" names the
+failing locations only when partial. "response_ms" is the mean across
+locations. --down keeps only polls with a failure.
+
+--by-location gives one row per location per poll instead:
+  {"data":[{"time","up","location","response_ms","response_code","reason"}]}
+("location_id" replaces "location" when the name is unknown). --metrics adds
+the other per-poll measurements (dns_time, ssl_time, ...) as "metrics":{...}
+and implies --by-location.
 
 Window: --date YYYY-MM-DD (one day), or --from/--to; default is today.`,
 		Example: `  s247cli logs monitor 355000002275036
   s247cli logs monitor 355000002275036 --date 2026-12-07 --down
+  s247cli logs monitor 355000002275036 --from 6h --by-location
   s247cli logs monitor 355000002275036 --from 6h --metrics`,
 		Args: cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -86,17 +96,33 @@ Window: --date YYYY-MM-DD (one day), or --from/--to; default is today.`,
 			if err != nil {
 				return badResponse(err)
 			}
+			site24x7.NameLocations(polls, a.locationNames(cmd.Context()))
+			r := a.renderer(cmd)
+			if metrics || byLocation {
+				if down {
+					kept := polls[:0]
+					for _, p := range polls {
+						if !p.Up {
+							kept = append(kept, p)
+						}
+					}
+					polls = kept
+				}
+				list, meta := limitList(polls, limit)
+				return r.Write(list, meta, site24x7.PollColumns...)
+			}
+			groups := site24x7.GroupPolls(polls)
 			if down {
-				kept := polls[:0]
-				for _, p := range polls {
-					if !p.Up {
-						kept = append(kept, p)
+				kept := groups[:0]
+				for _, g := range groups {
+					if g.Down > 0 {
+						kept = append(kept, g)
 					}
 				}
-				polls = kept
+				groups = kept
 			}
-			list, meta := limitList(polls, limit)
-			return a.renderer(cmd).Write(list, meta, site24x7.PollColumns...)
+			list, meta := limitList(groups, limit)
+			return r.Write(list, meta, site24x7.PollGroupColumns...)
 		},
 	}
 	f := cmd.Flags()
@@ -104,9 +130,11 @@ Window: --date YYYY-MM-DD (one day), or --from/--to; default is today.`,
 	f.StringVar(&from, "from", "", "window start: RFC3339, YYYY-MM-DD or relative (2h, 3d)")
 	f.StringVar(&to, "to", "", "window end (default now)")
 	f.IntVar(&limit, "limit", 100, "at most this many polls (0 = no limit)")
-	f.BoolVar(&metrics, "metrics", false, "include all per-poll measurements")
-	f.BoolVar(&down, "down", false, "only failed polls")
-	return apiDoc(cmd, scopeReports, "2.0", `{"data":[{"time","up","location_id","response_ms","response_code","reason","metrics"}],"meta":{"count","truncated"}}; "metrics" only with --metrics`, "GET /reports/log_reports/{id}")
+	f.BoolVar(&metrics, "metrics", false, "include all per-poll measurements (implies --by-location)")
+	f.BoolVar(&down, "down", false, "only polls with a failure")
+	f.BoolVar(&byLocation, "by-location", false, "one row per location per poll instead of one row per poll time")
+	note(cmd, "location names come from GET /location_template (Site24x7.Admin.Read); IDs are shown if that call fails")
+	return apiDoc(cmd, scopeReports, "2.0", `{"data":[{"time","status","locations","down","down_at","response_ms","reasons"}],"meta":{"count","truncated"}}; --by-location: {"data":[{"time","up","location","location_id","response_ms","response_code","reason","metrics"}]}`, "GET /reports/log_reports/{id}", "GET /location_template")
 }
 
 // appLogTimeLayout is the path time format of the AppLogs search endpoint.
@@ -175,7 +203,11 @@ API: GET /applog/search/{start}/{end}/1-{limit}/{desc|asc}?query=...`,
 			if err != nil {
 				return output.Errorf(output.ExitAPI, "log_search_failed", "check the query syntax", "%s", err.Error())
 			}
-			meta := &output.Meta{Count: len(res.Entries), Truncated: res.Total > len(res.Entries)}
+			meta := &output.Meta{Count: len(res.Entries), Truncated: res.Total > len(res.Entries),
+				Hint: "narrow the window or the query (at most 1000 per search)"}
+			if meta.Truncated {
+				meta.Total = res.Total
+			}
 			r := a.renderer(cmd)
 			if full {
 				return r.Write(map[string]any{"total": res.Total, "records": res.Raw}, meta)
@@ -196,4 +228,19 @@ API: GET /applog/search/{start}/{end}/1-{limit}/{desc|asc}?query=...`,
 	f.BoolVar(&full, "full", false, "print raw log records")
 	note(cmd, "EXPERIMENTAL: endpoint not in the Site24x7 API reference; scope undocumented (works with the read scopes)")
 	return apiDoc(cmd, scopeReports, "2.0", `{"data":{"total","entries":[{"time","log_type","severity","source","monitor_id","message"}]},"meta":{"count","truncated"}}; --full: raw log records`, "GET /applog/search/{start}/{end}/1-{limit}/{desc|asc}?query=")
+}
+
+// locationNames maps location IDs to names (GET /location_template). It
+// returns nil on any failure: names are a convenience, so the command then
+// shows IDs instead of failing.
+func (a *app) locationNames(ctx context.Context) map[string]string {
+	raw, err := a.get(ctx, "/location_template", nil)
+	if err != nil {
+		return nil
+	}
+	names, err := site24x7.ParseLocationNames(raw)
+	if err != nil {
+		return nil
+	}
+	return names
 }
