@@ -6,6 +6,8 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"reflect"
+	"strings"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -104,5 +106,37 @@ func TestGetRetriesOn429(t *testing.T) {
 	data, err := c.Get(context.Background(), "x", nil)
 	if err != nil || string(data) != `"ok"` || len(slept) != 2 {
 		t.Fatalf("data=%s err=%v slept=%v", data, err, slept)
+	}
+}
+
+// TestClientIsGETOnly guards the read-only promise: the client exposes only
+// GET helpers, and they send only GET with no body.
+func TestClientIsGETOnly(t *testing.T) {
+	typ := reflect.TypeOf(&Client{})
+	var methods []string
+	for i := 0; i < typ.NumMethod(); i++ {
+		methods = append(methods, typ.Method(i).Name)
+	}
+	if strings.Join(methods, ",") != "Get,GetVersion" {
+		t.Fatalf("Client methods %v: only Get and GetVersion are allowed (s247cli is read-only)", methods)
+	}
+	var seen []string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		seen = append(seen, r.Method)
+		if r.ContentLength > 0 || r.Header.Get("Content-Type") != "" {
+			t.Errorf("request has a body or content type")
+		}
+		_, _ = w.Write([]byte(`{"code":0,"data":{}}`))
+	}))
+	defer srv.Close()
+	c := &Client{BaseURL: srv.URL, Token: func(context.Context, bool) (string, error) { return "t", nil }}
+	if _, err := c.Get(context.Background(), "a", nil); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := c.GetVersion(context.Background(), "b", url.Values{"q": {"1"}}, "2.1"); err != nil {
+		t.Fatal(err)
+	}
+	if strings.Join(seen, ",") != "GET,GET" {
+		t.Errorf("methods sent %v", seen)
 	}
 }

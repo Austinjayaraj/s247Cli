@@ -110,7 +110,8 @@ Errors go to stderr as {"error":{"code","message","hint"}}.
 
 Exit codes: 0 ok, 1 API error, 2 usage, 3 auth, 4 not found, 5 rate limited.
 
-Start with:  s247cli auth login`,
+Start with:  s247cli auth login
+Agents: run "s247cli schema" for every command, flag and output shape.`,
 		Example: `  s247cli auth login --dc in
   s247cli auth status
   s247cli auth status -o json`,
@@ -130,7 +131,7 @@ Start with:  s247cli auth login`,
 	pf.StringVar(&a.flags.profile, "profile", "", "named profile from the config file (env S247_PROFILE)")
 	pf.StringVar(&a.flags.dc, "dc", "", "data center: "+strings.Join(dc.Codes(), ", ")+" (env S247_DC)")
 
-	root.AddCommand(newAuthCmd(a), newCurrentStatusCmd(a), newMonitorsCmd(a), newReportsCmd(a), newLogsCmd(a), newAPICmd(a), newVersionCmd(a))
+	root.AddCommand(newAuthCmd(a), newCurrentStatusCmd(a), newMonitorsCmd(a), newReportsCmd(a), newLogsCmd(a), newDashboardsCmd(a), newAPICmd(a), newSchemaCmd(a), newVersionCmd(a))
 	return root, a
 }
 

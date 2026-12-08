@@ -1,0 +1,14 @@
+{
+  "data": [
+    {
+      "dashboard_viewid": "100000000000000015",
+      "display_name": "monitor-11",
+      "embed_code": "https://host-1.example.com/",
+      "layout_type": 1,
+      "permalink": "https://host-1.example.com/",
+      "selection_type": 0,
+      "social_status": true,
+      "visited_user": true
+    }
+  ]
+}

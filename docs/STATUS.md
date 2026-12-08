@@ -5,11 +5,15 @@ Branch: `jonny` only. Commit and push each finished piece there; never force-pus
 
 ## Milestones
 - M1 auth: done. Zoho OAuth browser login (PKCE, no secret), status, refresh, logout/revoke.
-  Device flow is coded but untested live (it needs a Non-browser client plus a secret).
+  Device flow verified live 2026-12-08 (IN DC, Zoho "Non-browser" client plus its secret):
+  login, `auth status --verify` and logout/revoke all worked.
+  `S247_ACCESS_TOKEN` (headless/CI) verified live by `TestLiveEnvToken`.
 - M2 status + monitors: done. `status`, `monitors list|get`, `monitors groups list|get`, `api`.
 - M3 reports + logs: done (ddf90bf). `reports availability|performance|outages|alarms`,
   `logs monitor`, `logs search` (EXPERIMENTAL).
-- M4 next: dashboards, `schema` introspection, docs, agent test script.
+- M4: done, not yet committed. `dashboards list|get` (Operations Dashboards), `schema`,
+  README.md, AGENTS.md, SKILL.md, `scripts/agent-test.sh`, GET-only guard tests.
+  Details: `testdata/docs/m4_endpoints.md`.
 
 ## Decisions and why
 - GET only, ever. The `api` escape hatch rejects `://` and `..`, and IDs must be numeric, so input never changes the path.
@@ -23,6 +27,8 @@ Branch: `jonny` only. Commit and push each finished piece there; never force-pus
   `testdata/fixtures/recorded` holds real responses scrubbed by `internal/scrub`.
   `scrub.Leaks` gates both writing and CI, and a human reviews every file before commit.
 - `logs search` is experimental: its endpoint is not in the API reference. It has no live test.
+- `schema` reads per-command annotations set by `apiDoc(...)`; a test fails if a command lacks them.
+- Dashboards' compact output drops `permalink`/`embed_code` (public share links); `--full` keeps them.
 
 ## API quirks (verified live, IN DC)
 - Revoke: `POST /oauth/v2/revoke/token`, header `Authorization: Basic base64("client_id:")`.
@@ -33,6 +39,10 @@ Branch: `jonny` only. Commit and push each finished piece there; never force-pus
 - Location status in `current_status` can be missing before the first poll (we omit it).
 - Scopes: everything uses the four read scopes. Reports use `Site24x7.Reports.Read`;
   `/monitors` and `/monitor_groups` use `Site24x7.Admin.Read`.
+- Operations Dashboards: `/dashboard_views` uses `Site24x7.Reports.Read`, v2.0. IDs are
+  `dashboard_viewid` strings. With `selection_type` 0, live omits the monitors/groups keys.
+- Device flow (IN): Zoho returns `verification_uri_complete` with the code in `devcode`
+  (base64), so the page asks for no code. The prompt says so (`code_in_url` in agent JSON).
 - Get Alarms is `/reports/alarm`. The docs heading says `/reports/alarms`, which returns Invalid URL.
 - Log reports: live uses `collection_time`/`con_time`; the docs say `collectiontime`/`connection_time`.
   Values are strings; only the last 30 days are kept.
@@ -60,6 +70,7 @@ Branch: `jonny` only. Commit and push each finished piece there; never force-pus
     S247_TOKEN_STORE=file go test -race -count=1 ./...
     go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0 run ./...
     ./scripts/check-secrets.sh
+    ./scripts/agent-test.sh                                                # add --live for the real API
     S247_LIVE_TEST=1 go test ./internal/cli -run Live -count=1 -v          # needs a login
     S247_LIVE_TEST=1 S247_RECORD=1 go test ./internal/cli -run Live -count=1 # re-record fixtures
 - Login: `S247_CLIENT_ID=... go run ./cmd/s247cli auth login`.

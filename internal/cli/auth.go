@@ -124,7 +124,7 @@ On success prints {"data":{"logged_in":true,...}} to stdout.`,
 	f.IntVar(&port, "port", 0, "loopback callback port (default 8765, env S247_CALLBACK_PORT)")
 	f.StringVar(&scopes, "scopes", "", "comma-separated scopes (default: read-only Site24x7 scopes)")
 	f.DurationVar(&timeout, "timeout", 5*time.Minute, "how long to wait for the browser login")
-	return cmd
+	return apiDoc(cmd, "", "", `{"data":{"logged_in","profile","dc","api_base","flow","token_store","expires_at","expires_in_sec","expired","has_refresh_token","scopes"}}; device flow prints {"event":"device_code","url","user_code"} on stderr`)
 }
 
 var statusColumns = []string{"logged_in", "profile", "dc", "api_base", "flow", "token_store", "expires_at", "expires_in_sec", "expired", "has_refresh_token", "scopes"}
@@ -207,11 +207,12 @@ works. Exit code 3 when not logged in or the token is rejected.`,
 		},
 	}
 	cmd.Flags().BoolVar(&verify, "verify", false, "call the API to check the token works")
-	return cmd
+	note(cmd, "calls Site24x7 only with --verify")
+	return apiDoc(cmd, scopeReports, "2.0", `{"data":{"logged_in","profile","dc","api_base","flow","token_store","expires_at","expires_in_sec","expired","has_refresh_token","scopes"}}`, "GET /monitors/status/count")
 }
 
 func newRefreshCmd(a *app) *cobra.Command {
-	return &cobra.Command{
+	cmd := &cobra.Command{
 		Use:     "refresh",
 		Short:   "Get a new access token now (normally automatic)",
 		Long:    "Exchange the stored refresh token for a new access token. Commands do this automatically 60s before expiry and after a 401.",
@@ -229,6 +230,7 @@ func newRefreshCmd(a *app) *cobra.Command {
 			return a.renderer(cmd).Write(statusData(a, t, a.deps.Store.Name()), nil, statusColumns...)
 		},
 	}
+	return apiDoc(cmd, "", "", `{"data":{"logged_in","profile","dc","api_base","flow","token_store","expires_at","expires_in_sec","expired","has_refresh_token","scopes"}}`)
 }
 
 func newLogoutCmd(a *app) *cobra.Command {
@@ -275,11 +277,11 @@ local copy is still deleted and "revoked": false is reported.`,
 		},
 	}
 	cmd.Flags().BoolVar(&keepRemote, "local-only", false, "only delete the local token; do not revoke at Zoho")
-	return cmd
+	return apiDoc(cmd, "", "", `{"data":{"logged_out","was_logged_in","revoked","revoke_error"}}`)
 }
 
 func newVersionCmd(a *app) *cobra.Command {
-	return &cobra.Command{
+	cmd := &cobra.Command{
 		Use:     "version",
 		Short:   "Print version information",
 		Example: "  s247cli version -o json",
@@ -288,11 +290,15 @@ func newVersionCmd(a *app) *cobra.Command {
 			return a.renderer(cmd).Write(map[string]string{"version": version, "commit": commit, "date": date}, nil, "version", "commit", "date")
 		},
 	}
+	return apiDoc(cmd, "", "", `{"data":{"version","commit","date"}}`)
 }
 
 func humanEvent(e auth.Event) string {
 	switch e.Type {
 	case "device_code":
+		if e.CodeInURL {
+			return fmt.Sprintf("To log in, open:\n  %s\nand approve. The page fills in the code; check it shows %s  (expires in %ds)\nWaiting for approval...", e.URL, e.UserCode, e.ExpiresInSecond)
+		}
 		return fmt.Sprintf("To log in, open:\n  %s\nand enter code: %s  (expires in %ds)\nWaiting for approval...", e.URL, e.UserCode, e.ExpiresInSecond)
 	case "open_browser":
 		return e.Message + "\n  " + e.URL

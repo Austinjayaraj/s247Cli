@@ -20,6 +20,9 @@ type Event struct {
 	URL             string `json:"url,omitempty"`
 	UserCode        string `json:"user_code,omitempty"`
 	ExpiresInSecond int    `json:"expires_in_sec,omitempty"`
+	// CodeInURL is true when URL already carries the code (Zoho's
+	// verification_uri_complete), so the user only has to approve.
+	CodeInURL bool `json:"code_in_url,omitempty"`
 }
 
 // LoginOptions configures Login. Zero values pick sensible defaults.
@@ -154,16 +157,19 @@ func deviceLogin(ctx context.Context, o LoginOptions, z *Zoho) (*Token, error) {
 	if err != nil {
 		return nil, err
 	}
-	url := code.VerificationURIComplete
+	url, inURL := code.VerificationURIComplete, true
+	msg := "Open the URL on any device and approve access. It should show code " + code.UserCode
 	if url == "" {
-		url = code.VerificationURL
+		url, inURL = code.VerificationURL, false
+		msg = "Open the URL on any device, enter the code and approve access. Code: " + code.UserCode
 	}
 	o.Notify(Event{
 		Type:            "device_code",
-		Message:         "Open the URL on any device and approve access. Code: " + code.UserCode,
+		Message:         msg,
 		URL:             url,
 		UserCode:        code.UserCode,
 		ExpiresInSecond: int(code.ExpiresIn().Seconds()),
+		CodeInURL:       inURL,
 	})
 	resolve := func(loc string) (string, bool) {
 		if o.AccountsURL != "" { // tests: stay on the mock server

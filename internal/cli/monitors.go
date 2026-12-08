@@ -118,7 +118,7 @@ exactly (URL, SERVER, DNS, ...), --name matches part of the name, any case.`,
 	f.StringVar(&name, "name", "", "only monitors whose name contains this text (any case)")
 	f.IntVar(&limit, "limit", 100, "at most this many monitors (0 = no limit)")
 	f.BoolVar(&full, "full", false, "print the API's records unchanged")
-	return cmd
+	return apiDoc(cmd, scopeAdmin, "2.0", `{"data":[{"id","name","type","state","target","check_frequency_min"}],"meta":{"count","truncated"}}; --full: the API records`, "GET /monitors")
 }
 
 func newMonitorsGetCmd(a *app) *cobra.Command {
@@ -164,7 +164,7 @@ Exit code 4 if no monitor matches.`,
 		},
 	}
 	cmd.Flags().BoolVar(&full, "full", false, "print the API's record unchanged")
-	return cmd
+	return apiDoc(cmd, scopeAdmin, apiV21, `{"data":{"id","name","type","state","target","check_frequency_min"}}; --full: the API record`, "GET /monitors/{id}", "GET /monitors/name/{name}")
 }
 
 func newGroupsCmd(a *app) *cobra.Command {
@@ -259,6 +259,8 @@ For a group's live status use "s247cli status --group <id>".`,
 		},
 	}
 	get.Flags().BoolVar(&getFull, "full", false, "print the API's record unchanged")
+	apiDoc(list, scopeAdmin, apiV21, `{"data":[{"id","name","description","monitor_count","monitor_ids","subgroups"}],"meta":{"count","truncated"}}; --full: the API records`, "GET /monitor_groups")
+	apiDoc(get, scopeAdmin, apiV21, `{"data":{"id","name","description","monitor_count","monitor_ids"}}; --full: the API record`, "GET /monitor_groups/{id}")
 	cmd.AddCommand(list, get)
 	return cmd
 }

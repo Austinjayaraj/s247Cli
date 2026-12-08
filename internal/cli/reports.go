@@ -118,7 +118,7 @@ availability summary endpoint.
 	}
 	pf.add(cmd, "24h")
 	cmd.Flags().BoolVar(&locations, "locations", false, "add per-location availability")
-	return cmd
+	return apiDoc(cmd, scopeReports, "2.0", `{"data":{"report":{"monitor_id","monitor","type","period","from","to"},"summary":{"availability_pct","downtime_pct","maintenance_pct","unmanaged_pct","down_count","alarm_count","downtime","mttr","mtbf"},"locations":[{"location","availability_pct","down_count","downtime","last_down"}]}}; "locations" only with --locations`, "GET /availability/monitor/{id}", "GET /reports/availability_summary/{id}")
 }
 
 // granularities maps --granularity to the documented unit_of_time constants.
@@ -194,7 +194,7 @@ Site24x7 allows only some granularities per period; it rejects the rest.
 	f.StringVar(&granularity, "granularity", "", "raw, hourly, daily, weekly or monthly (default: Site24x7 picks)")
 	f.StringVar(&location, "location", "", "only this location ID")
 	f.BoolVar(&points, "points", false, "include each metric's time series")
-	return cmd
+	return apiDoc(cmd, scopeReports, "2.0", `{"data":{"report":{"monitor_id","monitor","type","period","from","to"},"aggregation","metrics":[{"location","metric","key","unit","avg","min","max","p95","points"}]}}; "points" only with --points`, "GET /reports/performance/{id}")
 }
 
 func newReportsOutagesCmd(a *app) *cobra.Command {
@@ -226,7 +226,7 @@ outage is ongoing.
 	}
 	pf.add(cmd, "7d")
 	cmd.Flags().IntVar(&limit, "limit", 100, "at most this many outages (0 = no limit)")
-	return cmd
+	return apiDoc(cmd, scopeReports, "2.0", `{"data":{"report":{"monitor_id","monitor","type","period","from","to"},"outages":[{"id","monitor_id","monitor","type","start","end","duration","reason","comment"}]},"meta":{"count","truncated"}}`, "GET /reports/outage/{id}")
 }
 
 func newReportsAlarmsCmd(a *app) *cobra.Command {
@@ -261,7 +261,7 @@ Output (JSON): same shape as "reports outages", plus "summary" for one monitor.
 	}
 	pf.add(cmd, "24h")
 	cmd.Flags().IntVar(&limit, "limit", 100, "at most this many alarms (0 = no limit)")
-	return cmd
+	return apiDoc(cmd, scopeReports, "2.0", `{"data":{"report":{"monitor_id","monitor","type","period","from","to"},"outages":[{"id","monitor_id","monitor","type","start","end","duration","reason","comment"}],"summary":{...}},"meta":{"count","truncated"}}; "summary" only with a monitor_id`, "GET /reports/alarm", "GET /reports/alarm/{id}")
 }
 
 func runOutages(cmd *cobra.Command, a *app, pf *periodFlags, path, def string, limit int) error {

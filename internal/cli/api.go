@@ -84,5 +84,6 @@ Endpoint reference: https://www.site24x7.com/help/api/`,
 		},
 	}
 	cmd.Flags().StringArrayVarP(&params, "query", "q", nil, "query parameter key=value (repeatable)")
-	return cmd
+	note(cmd, "scope depends on the endpoint; the four read scopes cover every GET")
+	return apiDoc(cmd, "", "2.0", `{"data":<the API response data, unchanged>}`, "GET /{path}")
 }

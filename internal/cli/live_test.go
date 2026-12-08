@@ -19,6 +19,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/Austinjayaraj/s247Cli/internal/auth"
+	"github.com/Austinjayaraj/s247Cli/internal/config"
 	"github.com/Austinjayaraj/s247Cli/internal/scrub"
 )
 
@@ -52,7 +54,7 @@ func TestLiveReadOnly(t *testing.T) {
 		t.Fatal("output contains something token-shaped")
 	}
 
-	for _, args := range [][]string{{"status"}, {"status", "--all"}, {"monitors", "list"}, {"monitors", "groups", "list"}} {
+	for _, args := range [][]string{{"status"}, {"status", "--all"}, {"monitors", "list"}, {"monitors", "groups", "list"}, {"dashboards", "list"}, {"schema"}} {
 		if code, _, stderr := liveRun(t, args...); code != 0 {
 			t.Errorf("%v: exit %d %s", args, code, stderr)
 		}
@@ -74,6 +76,8 @@ func TestLiveReadOnly(t *testing.T) {
 		}
 		liveReports(t, id)
 	}
+
+	liveDashboards(t)
 
 	if os.Getenv("S247_RECORD") == "1" {
 		record(t, list)
@@ -112,11 +116,12 @@ func liveReports(t *testing.T, id string) {
 func record(t *testing.T, monitors []any) {
 	t.Helper()
 	paths := map[string][]string{
-		"status_count.json":   {"/monitors/status/count"},
-		"current_status.json": {"/current_status"},
-		"monitors.json":       {"/monitors"},
-		"monitor_groups.json": {"/monitor_groups"},
-		"report_alarms.json":  {"/reports/alarm", "-q", "period=1"},
+		"status_count.json":    {"/monitors/status/count"},
+		"current_status.json":  {"/current_status"},
+		"monitors.json":        {"/monitors"},
+		"monitor_groups.json":  {"/monitor_groups"},
+		"report_alarms.json":   {"/reports/alarm", "-q", "period=1"},
+		"dashboard_views.json": {"/dashboard_views"},
 	}
 	if len(monitors) > 0 {
 		id := monitors[0].(map[string]any)["id"].(string)
@@ -232,5 +237,70 @@ func TestRecordedFixturesHaveNoLeaks(t *testing.T) {
 		if leaks := scrub.Leaks(b); len(leaks) > 0 {
 			t.Errorf("%s: %v", f, leaks)
 		}
+	}
+}
+
+// liveDashboards gets the first dashboard, if any, and checks a missing one
+// exits 4.
+func liveDashboards(t *testing.T) {
+	t.Helper()
+	_, doc, _ := liveRun(t, "dashboards", "list", "--limit", "1")
+	if list, _ := doc["data"].([]any); len(list) > 0 {
+		id := list[0].(map[string]any)["id"].(string)
+		if code, _, stderr := liveRun(t, "dashboards", "get", id); code != 0 {
+			t.Errorf("dashboards get: exit %d %s", code, stderr)
+		}
+	}
+	if code, _, _ := liveRun(t, "dashboards", "get", "1"); code != 4 {
+		t.Errorf("unknown dashboard: exit %d, want 4", code)
+	}
+}
+
+// TestLiveEnvToken checks headless/CI use against the real API: a fresh
+// access token from the stored login is passed only as S247_ACCESS_TOKEN,
+// with an empty config dir. The token is never printed.
+func TestLiveEnvToken(t *testing.T) {
+	if os.Getenv("S247_LIVE_TEST") != "1" {
+		t.Skip("set S247_LIVE_TEST=1 to call the real Site24x7 API")
+	}
+	s, err := config.Load(os.Getenv, "", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	m := &auth.Manager{Store: auth.DefaultStore(s.ConfigDir, os.Getenv), Profile: s.Profile, Now: time.Now}
+	tok, err := m.Token(context.Background(), false)
+	if err != nil {
+		t.Fatalf("no usable stored login: %v", err)
+	}
+	dir := t.TempDir()
+	env := map[string]string{"S247_ACCESS_TOKEN": tok.AccessToken, "S247_DC": tok.DC, "S247_CONFIG_DIR": dir, "S247_TOKEN_STORE": "file", "CI": "true"}
+	run := func(args ...string) (int, string, string) {
+		var out, errb bytes.Buffer
+		code := Execute(context.Background(), &Deps{Stdout: &out, Stderr: &errb, IsTTY: func() bool { return false },
+			Env: func(k string) string { return env[k] }}, args)
+		return code, out.String(), errb.String()
+	}
+	for _, args := range [][]string{{"auth", "status", "--verify"}, {"status"}, {"monitors", "list", "--limit", "3"}, {"dashboards", "list"}} {
+		code, out, errs := run(args...)
+		if code != 0 {
+			t.Errorf("%v: exit %d %s", args, code, errs)
+			continue
+		}
+		if !json.Valid([]byte(out)) {
+			t.Errorf("%v: piped output is not JSON", args)
+		}
+		if strings.Contains(out+errs, tok.AccessToken) {
+			t.Fatalf("%v: output contains the access token", args)
+		}
+	}
+	if _, out, _ := run("auth", "status"); !strings.Contains(out, `"token_store":"env"`) {
+		t.Error("auth status should report token_store env")
+	}
+	if entries, _ := os.ReadDir(dir); len(entries) != 0 {
+		t.Errorf("env-token run wrote %d files to the config dir", len(entries))
+	}
+	env["S247_ACCESS_TOKEN"] = "1000.notarealtoken.notarealtoken"
+	if code, _, _ := run("status"); code != 3 {
+		t.Errorf("bad env token: exit %d, want 3", code)
 	}
 }

@@ -43,6 +43,7 @@ func (h *harness) requests() []apiReq {
 }
 
 type apiReq struct {
+	Method string
 	URL    string
 	Accept string
 }
@@ -59,7 +60,7 @@ func newHarness(t *testing.T) *harness {
 			return
 		}
 		h.mu.Lock()
-		h.reqs = append(h.reqs, apiReq{URL: r.URL.RequestURI(), Accept: r.Header.Get("Accept")})
+		h.reqs = append(h.reqs, apiReq{Method: r.Method, URL: r.URL.RequestURI(), Accept: r.Header.Get("Accept")})
 		h.mu.Unlock()
 		if body, ok := h.routes[r.URL.Path]; ok {
 			if strings.HasPrefix(body, "HTTP ") { // "HTTP 404 {json}"
@@ -124,7 +125,7 @@ func TestAuthLoginDeviceThenStatus(t *testing.T) {
 	// Agent gets the device code as JSON lines on stderr.
 	lines := strings.Split(strings.TrimSpace(h.stderr.String()), "\n")
 	var ev map[string]any
-	if err := json.Unmarshal([]byte(lines[len(lines)-1]), &ev); err != nil || ev["event"] != "device_code" || ev["user_code"] != "ABCD-1234" {
+	if err := json.Unmarshal([]byte(lines[len(lines)-1]), &ev); err != nil || ev["event"] != "device_code" || ev["user_code"] != "ABCD-1234" || ev["code_in_url"] != true {
 		t.Errorf("stderr events: %s", h.stderr.String())
 	}
 
@@ -297,5 +298,16 @@ func TestHelpHasExamples(t *testing.T) {
 		if c.Runnable() && c.Name() != "help" && c.Name() != "completion" && c.Parent() != nil && c.Parent().Name() != "completion" && c.Example == "" {
 			t.Errorf("%s has no examples in --help", c.CommandPath())
 		}
+	}
+}
+
+func TestDeviceCodePromptWording(t *testing.T) {
+	ev := auth.Event{Type: "device_code", URL: "https://accounts.example.com/x?devcode=QQ", UserCode: "ABCD-1234", ExpiresInSecond: 300, CodeInURL: true}
+	if s := humanEvent(ev); strings.Contains(s, "enter code") || !strings.Contains(s, "ABCD-1234") {
+		t.Errorf("prefilled URL should not ask to enter the code: %q", s)
+	}
+	ev.CodeInURL = false
+	if s := humanEvent(ev); !strings.Contains(s, "enter code: ABCD-1234") {
+		t.Errorf("plain URL should ask to enter the code: %q", s)
 	}
 }

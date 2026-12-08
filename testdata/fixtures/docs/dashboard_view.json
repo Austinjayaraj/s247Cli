@@ -1,0 +1,15 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "dashboard_viewid": "113770000041403073",
+    "display_name": "NOC Plasma Dashboard",
+    "layout_type": 1,
+    "visited_user": true,
+    "social_status": true,
+    "monitor_groups": "113770000026704011",
+    "permalink": "https://www.site24x7.com/dv.do?id=EXAMPLE",
+    "embed_code": "https://www.site24x7.com/dv.do?id=EXAMPLE",
+    "selection_type": 1
+  }
+}

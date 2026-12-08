@@ -238,7 +238,7 @@ API: GET /monitors/status/count, /current_status, /current_status/{id},
 	f.StringVar(&mtype, "type", "", "only this monitor type (e.g. URL, SERVER, DNS)")
 	f.StringVar(&group, "group", "", "status of one monitor group (numeric group ID)")
 	f.IntVar(&limit, "limit", 100, "at most this many monitors (0 = no limit)")
-	return cmd
+	return apiDoc(cmd, scopeReports, "2.0", `{"data":{"counts":{"total","up","down",...},"monitors":[{"id","name","type","status","value","reason","duration","last_polled"}]},"meta":{"count","truncated"}}; one monitor adds "locations"; --group returns {"id","name","status","monitors":[...]}`, "GET /monitors/status/count", "GET /current_status", "GET /current_status/{id}", "GET /current_status/group/{id}", "GET /current_status/type/{type}")
 }
 
 func containsInt(list []int, v int) bool {

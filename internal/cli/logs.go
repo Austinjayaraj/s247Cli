@@ -106,7 +106,7 @@ Window: --date YYYY-MM-DD (one day), or --from/--to; default is today.`,
 	f.IntVar(&limit, "limit", 100, "at most this many polls (0 = no limit)")
 	f.BoolVar(&metrics, "metrics", false, "include all per-poll measurements")
 	f.BoolVar(&down, "down", false, "only failed polls")
-	return cmd
+	return apiDoc(cmd, scopeReports, "2.0", `{"data":[{"time","up","location_id","response_ms","response_code","reason","metrics"}],"meta":{"count","truncated"}}; "metrics" only with --metrics`, "GET /reports/log_reports/{id}")
 }
 
 // appLogTimeLayout is the path time format of the AppLogs search endpoint.
@@ -194,5 +194,6 @@ API: GET /applog/search/{start}/{end}/1-{limit}/{desc|asc}?query=...`,
 	f.IntVar(&limit, "limit", 100, "at most this many entries (1-1000)")
 	f.BoolVar(&asc, "asc", false, "oldest first")
 	f.BoolVar(&full, "full", false, "print raw log records")
-	return cmd
+	note(cmd, "EXPERIMENTAL: endpoint not in the Site24x7 API reference; scope undocumented (works with the read scopes)")
+	return apiDoc(cmd, scopeReports, "2.0", `{"data":{"total","entries":[{"time","log_type","severity","source","monitor_id","message"}]},"meta":{"count","truncated"}}; --full: raw log records`, "GET /applog/search/{start}/{end}/1-{limit}/{desc|asc}?query=")
 }
