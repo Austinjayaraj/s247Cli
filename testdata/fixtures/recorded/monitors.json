@@ -1,0 +1,2745 @@
+{
+  "data": [
+    {
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:19:27+0530",
+      "display_name": "monitor-1",
+      "dns_host": "host-1.example.com",
+      "dns_port": "53",
+      "dnssec": false,
+      "domain_name": "host-2.example.com",
+      "last_updated_time": "2026-12-08T16:19:27+0530",
+      "location_profile_id": "100000000000000001",
+      "lookup_type": 15,
+      "monitor_groups": [
+        "100000000000000002",
+        "100000000000000003"
+      ],
+      "monitor_id": "100000000000000004",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000006",
+      "timeout": 15,
+      "type": "DNS",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "asn": "64496",
+      "check_frequency": "15",
+      "created_time": "2026-12-08T16:22:00+0530",
+      "display_name": "monitor-2",
+      "last_updated_time": "2026-12-08T16:22:00+0530",
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000009"
+      ],
+      "monitor_id": "100000000000000010",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "prefix": "192.0.2.1/24",
+      "state": 0,
+      "threshold_profile_id": "100000000000000011",
+      "type": "BGP",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:21:29+0530",
+      "display_name": "monitor-3",
+      "dns_host": "host-3.example.com",
+      "dns_port": "53",
+      "dnssec": false,
+      "domain_name": "host-4.example.com",
+      "last_updated_time": "2026-12-08T16:21:29+0530",
+      "location_profile_id": "100000000000000001",
+      "lookup_type": 1,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000012"
+      ],
+      "monitor_id": "100000000000000013",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000006",
+      "timeout": 15,
+      "type": "DNS",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "1440",
+      "created_time": "2026-12-08T16:21:33+0530",
+      "display_name": "monitor-4",
+      "domain_name": "host-5.example.com",
+      "expire_days": 30,
+      "http_protocol": "H1.1",
+      "ignore_domain_mismatch": false,
+      "ignore_trust": false,
+      "last_updated_time": "2026-12-08T16:21:33+0530",
+      "location_profile_id": "100000000000000001",
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000014"
+      ],
+      "monitor_id": "100000000000000015",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "port": "443",
+      "protocol": "HTTPS",
+      "start_tls": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000016",
+      "timeout": 30,
+      "type": "SSL_CERT",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:19:27+0530",
+      "display_name": "monitor-5",
+      "dns_host": "host-6.example.com",
+      "dns_port": "53",
+      "dnssec": false,
+      "domain_name": "host-2.example.com",
+      "last_updated_time": "2026-12-08T16:19:27+0530",
+      "location_profile_id": "100000000000000001",
+      "lookup_type": 1,
+      "monitor_groups": [
+        "100000000000000002",
+        "100000000000000003"
+      ],
+      "monitor_id": "100000000000000017",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000006",
+      "timeout": 15,
+      "type": "DNS",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "asn": "64496",
+      "check_frequency": "15",
+      "created_time": "2026-12-08T16:22:24+0530",
+      "display_name": "monitor-6",
+      "last_updated_time": "2026-12-08T16:22:24+0530",
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000009"
+      ],
+      "monitor_id": "100000000000000018",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "prefix": "192.0.2.1/24",
+      "state": 0,
+      "threshold_profile_id": "100000000000000011",
+      "type": "BGP",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "created_time": "2026-12-08T16:21:36+0530",
+      "display_name": "monitor-7",
+      "last_updated_time": "2026-12-08T16:21:41+0530",
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000019"
+      ],
+      "monitor_id": "100000000000000020",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "type": "BRANDREPUTATION",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:21:30+0530",
+      "display_name": "monitor-8",
+      "dns_host": "host-3.example.com",
+      "dns_port": "53",
+      "dnssec": false,
+      "domain_name": "host-4.example.com",
+      "last_updated_time": "2026-12-08T16:21:30+0530",
+      "location_profile_id": "100000000000000001",
+      "lookup_type": 15,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000012"
+      ],
+      "monitor_id": "100000000000000021",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000006",
+      "timeout": 15,
+      "type": "DNS",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "1440",
+      "created_time": "2026-12-08T16:21:33+0530",
+      "display_name": "monitor-9",
+      "domain_name": "host-7.example.com",
+      "expire_days": 30,
+      "http_protocol": "H1.1",
+      "ignore_domain_mismatch": false,
+      "ignore_trust": false,
+      "last_updated_time": "2026-12-08T16:21:33+0530",
+      "location_profile_id": "100000000000000001",
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000014"
+      ],
+      "monitor_id": "100000000000000022",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "port": "443",
+      "protocol": "HTTPS",
+      "start_tls": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000016",
+      "timeout": 30,
+      "type": "SSL_CERT",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:19:28+0530",
+      "display_name": "monitor-10",
+      "dns_host": "host-6.example.com",
+      "dns_port": "53",
+      "dnssec": false,
+      "domain_name": "host-2.example.com",
+      "last_updated_time": "2026-12-08T16:19:28+0530",
+      "location_profile_id": "100000000000000001",
+      "lookup_type": 28,
+      "monitor_groups": [
+        "100000000000000002",
+        "100000000000000003"
+      ],
+      "monitor_id": "100000000000000023",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000006",
+      "timeout": 15,
+      "type": "DNS",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "created_time": "2026-12-08T16:21:36+0530",
+      "display_name": "monitor-11",
+      "last_updated_time": "2026-12-08T16:21:41+0530",
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000019"
+      ],
+      "monitor_id": "100000000000000024",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "type": "BRANDREPUTATION",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:21:30+0530",
+      "display_name": "monitor-12",
+      "dns_host": "host-8.example.com",
+      "dns_port": "53",
+      "dnssec": false,
+      "domain_name": "host-4.example.com",
+      "last_updated_time": "2026-12-08T16:21:30+0530",
+      "location_profile_id": "100000000000000001",
+      "lookup_type": 1,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000012"
+      ],
+      "monitor_id": "100000000000000025",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000006",
+      "timeout": 15,
+      "type": "DNS",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "1440",
+      "created_time": "2026-12-08T16:21:33+0530",
+      "display_name": "monitor-13",
+      "domain_name": "host-9.example.com",
+      "expire_days": 30,
+      "http_protocol": "H1.1",
+      "ignore_domain_mismatch": false,
+      "ignore_trust": false,
+      "last_updated_time": "2026-12-08T16:21:33+0530",
+      "location_profile_id": "100000000000000001",
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000014"
+      ],
+      "monitor_id": "100000000000000026",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "port": "443",
+      "protocol": "HTTPS",
+      "start_tls": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000016",
+      "timeout": 30,
+      "type": "SSL_CERT",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:19:28+0530",
+      "display_name": "monitor-14",
+      "dns_host": "host-6.example.com",
+      "dns_port": "53",
+      "dnssec": false,
+      "domain_name": "host-2.example.com",
+      "last_updated_time": "2026-12-08T16:19:28+0530",
+      "location_profile_id": "100000000000000001",
+      "lookup_type": 15,
+      "monitor_groups": [
+        "100000000000000002",
+        "100000000000000003"
+      ],
+      "monitor_id": "100000000000000027",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000006",
+      "timeout": 15,
+      "type": "DNS",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:21:30+0530",
+      "display_name": "monitor-15",
+      "dns_host": "host-8.example.com",
+      "dns_port": "53",
+      "dnssec": false,
+      "domain_name": "host-4.example.com",
+      "last_updated_time": "2026-12-08T16:21:30+0530",
+      "location_profile_id": "100000000000000001",
+      "lookup_type": 15,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000012"
+      ],
+      "monitor_id": "100000000000000028",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000006",
+      "timeout": 15,
+      "type": "DNS",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "1440",
+      "created_time": "2026-12-08T16:21:33+0530",
+      "display_name": "monitor-16",
+      "domain_name": "host-10.example.com",
+      "expire_days": 30,
+      "http_protocol": "H1.1",
+      "ignore_domain_mismatch": false,
+      "ignore_trust": false,
+      "last_updated_time": "2026-12-08T16:21:33+0530",
+      "location_profile_id": "100000000000000001",
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000014"
+      ],
+      "monitor_id": "100000000000000029",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "port": "443",
+      "protocol": "HTTPS",
+      "start_tls": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000016",
+      "timeout": 30,
+      "type": "SSL_CERT",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "created_time": "2026-12-08T16:21:37+0530",
+      "display_name": "monitor-17",
+      "last_updated_time": "2026-12-08T16:21:42+0530",
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000019"
+      ],
+      "monitor_id": "100000000000000030",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "type": "BRANDREPUTATION",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:21:30+0530",
+      "display_name": "monitor-18",
+      "dns_host": "host-3.example.com",
+      "dns_port": "53",
+      "dnssec": false,
+      "domain_name": "host-5.example.com",
+      "last_updated_time": "2026-12-08T16:21:30+0530",
+      "location_profile_id": "100000000000000001",
+      "lookup_type": 5,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000012"
+      ],
+      "monitor_id": "100000000000000031",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000006",
+      "timeout": 15,
+      "type": "DNS",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "1440",
+      "created_time": "2026-12-08T16:19:28+0530",
+      "display_name": "monitor-19",
+      "domain_name": "host-2.example.com",
+      "expire_days": 30,
+      "http_protocol": "H1.1",
+      "ignore_domain_mismatch": false,
+      "ignore_trust": false,
+      "last_updated_time": "2026-12-08T16:19:28+0530",
+      "location_profile_id": "100000000000000001",
+      "monitor_groups": [
+        "100000000000000002",
+        "100000000000000032"
+      ],
+      "monitor_id": "100000000000000033",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "port": "443",
+      "protocol": "HTTPS",
+      "start_tls": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000016",
+      "timeout": 30,
+      "type": "SSL_CERT",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "1440",
+      "created_time": "2026-12-08T16:21:33+0530",
+      "display_name": "monitor-20",
+      "domain_name": "host-11.example.com",
+      "expire_days": 30,
+      "http_protocol": "H1.1",
+      "ignore_domain_mismatch": false,
+      "ignore_trust": false,
+      "last_updated_time": "2026-12-08T16:21:33+0530",
+      "location_profile_id": "100000000000000001",
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000014"
+      ],
+      "monitor_id": "100000000000000034",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "port": "443",
+      "protocol": "HTTPS",
+      "start_tls": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000016",
+      "timeout": 30,
+      "type": "SSL_CERT",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "created_time": "2026-12-08T16:21:38+0530",
+      "display_name": "monitor-21",
+      "last_updated_time": "2026-12-08T16:21:43+0530",
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000019"
+      ],
+      "monitor_id": "100000000000000035",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "type": "BRANDREPUTATION",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "asn": "64496",
+      "check_frequency": "15",
+      "created_time": "2026-12-08T16:19:09+0530",
+      "display_name": "monitor-22",
+      "last_updated_time": "2026-12-08T16:19:09+0530",
+      "monitor_groups": [
+        "100000000000000002",
+        "100000000000000036"
+      ],
+      "monitor_id": "100000000000000037",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "prefix": "2001:db8::1::/44",
+      "state": 0,
+      "threshold_profile_id": "100000000000000011",
+      "type": "BGP",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "browser_type": 1,
+      "check_frequency": "10",
+      "created_time": "2026-12-08T16:21:16+0530",
+      "custom_headers": [
+        {
+          "name": "",
+          "value": ""
+        }
+      ],
+      "display_name": "monitor-23",
+      "http_method": "G",
+      "ignore_cert_err": true,
+      "ip_type": 2,
+      "last_updated_time": "2026-12-08T16:21:16+0530",
+      "location_profile_id": "100000000000000001",
+      "match_case": false,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000038"
+      ],
+      "monitor_id": "100000000000000039",
+      "networkThrottlingType": 10,
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000040",
+      "timeout": 15,
+      "type": "HOMEPAGE",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ],
+      "website": "https://url-1.example.com/",
+      "website_type": 1
+    },
+    {
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:21:32+0530",
+      "display_name": "monitor-24",
+      "dns_host": "host-3.example.com",
+      "dns_port": "53",
+      "dnssec": false,
+      "domain_name": "host-12.example.com",
+      "last_updated_time": "2026-12-08T16:21:32+0530",
+      "location_profile_id": "100000000000000001",
+      "lookup_type": 5,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000012"
+      ],
+      "monitor_id": "100000000000000041",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000006",
+      "timeout": 15,
+      "type": "DNS",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "asn": "64496",
+      "check_frequency": "15",
+      "created_time": "2026-12-08T16:19:10+0530",
+      "display_name": "monitor-25",
+      "last_updated_time": "2026-12-08T16:19:10+0530",
+      "monitor_groups": [
+        "100000000000000002",
+        "100000000000000036"
+      ],
+      "monitor_id": "100000000000000042",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "prefix": "192.0.2.1/24",
+      "state": 0,
+      "threshold_profile_id": "100000000000000011",
+      "type": "BGP",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "auth_method": "REDACTED",
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:19:18+0530",
+      "custom_headers": [
+        {
+          "name": "",
+          "value": ""
+        }
+      ],
+      "display_name": "monitor-26",
+      "follow_redirect": true,
+      "http_method": "G",
+      "http_protocol": "H1.1",
+      "ignore_cert_err": false,
+      "ip_type": 0,
+      "last_updated_time": "2026-12-08T16:19:18+0530",
+      "location_profile_id": "100000000000000001",
+      "match_case": false,
+      "monitor_groups": [
+        "100000000000000002",
+        "100000000000000043"
+      ],
+      "monitor_id": "100000000000000044",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "probe_proxy_enabled": false,
+      "ssl_protocol": "Auto",
+      "state": 0,
+      "threshold_profile_id": "100000000000000045",
+      "timeout": 15,
+      "type": "URL",
+      "uptime_monitor": 0,
+      "use_alpn": false,
+      "use_name_server": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ],
+      "website": "https://url-2.example.com/"
+    },
+    {
+      "auth_method": "REDACTED",
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:21:45+0530",
+      "custom_headers": [
+        {
+          "name": "",
+          "value": ""
+        }
+      ],
+      "display_name": "monitor-27",
+      "follow_redirect": true,
+      "http_method": "G",
+      "http_protocol": "H1.1",
+      "ignore_cert_err": true,
+      "ip_type": 0,
+      "last_updated_time": "2026-12-08T16:21:45+0530",
+      "location_profile_id": "100000000000000001",
+      "match_case": false,
+      "monitor_groups": [
+        "100000000000000046"
+      ],
+      "monitor_id": "100000000000000047",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "probe_proxy_enabled": false,
+      "ssl_protocol": "Auto",
+      "state": 0,
+      "threshold_profile_id": "100000000000000045",
+      "timeout": 15,
+      "type": "URL",
+      "uptime_monitor": 0,
+      "use_alpn": false,
+      "use_name_server": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ],
+      "website": "https://url-3.example.com/"
+    },
+    {
+      "created_time": "2026-12-08T16:19:47+0530",
+      "display_name": "monitor-28",
+      "domain_name": "host-13.example.com",
+      "expire_days": 30,
+      "host_name": "",
+      "ignore_registry_date": true,
+      "last_updated_time": "2026-12-08T16:19:47+0530",
+      "location_profile_id": "100000000000000001",
+      "match_case": false,
+      "monitor_id": "100000000000000048",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "port": "43",
+      "protocol": "CUSTOM",
+      "state": 0,
+      "timeout": 30,
+      "type": "DOMAINEXPIRY",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "asn": "64496",
+      "check_frequency": "15",
+      "created_time": "2026-12-08T16:21:46+0530",
+      "display_name": "monitor-29",
+      "last_updated_time": "2026-12-08T16:21:46+0530",
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000009"
+      ],
+      "monitor_id": "100000000000000049",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "prefix": "192.0.2.1/24",
+      "state": 0,
+      "threshold_profile_id": "100000000000000011",
+      "type": "BGP",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:21:32+0530",
+      "display_name": "monitor-30",
+      "dns_host": "host-8.example.com",
+      "dns_port": "53",
+      "dnssec": false,
+      "domain_name": "host-12.example.com",
+      "last_updated_time": "2026-12-08T16:21:32+0530",
+      "location_profile_id": "100000000000000001",
+      "lookup_type": 5,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000012"
+      ],
+      "monitor_id": "100000000000000050",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000006",
+      "timeout": 15,
+      "type": "DNS",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "browser_type": 1,
+      "check_frequency": "10",
+      "created_time": "2026-12-08T16:21:17+0530",
+      "custom_headers": [
+        {
+          "name": "",
+          "value": ""
+        }
+      ],
+      "display_name": "monitor-31",
+      "http_method": "G",
+      "ignore_cert_err": true,
+      "ip_type": 2,
+      "last_updated_time": "2026-12-08T16:21:17+0530",
+      "location_profile_id": "100000000000000001",
+      "match_case": false,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000038"
+      ],
+      "monitor_id": "100000000000000051",
+      "networkThrottlingType": 10,
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000040",
+      "timeout": 15,
+      "type": "HOMEPAGE",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ],
+      "website": "https://url-4.example.com/",
+      "website_type": 1
+    },
+    {
+      "browser_type": 1,
+      "check_frequency": "10",
+      "created_time": "2026-12-08T16:18:59+0530",
+      "custom_headers": [
+        {
+          "name": "",
+          "value": ""
+        }
+      ],
+      "display_name": "monitor-32",
+      "http_method": "G",
+      "ignore_cert_err": true,
+      "ip_type": 2,
+      "last_updated_time": "2026-12-08T16:18:59+0530",
+      "location_profile_id": "100000000000000001",
+      "match_case": false,
+      "monitor_groups": [
+        "100000000000000002",
+        "100000000000000052",
+        "100000000000000046"
+      ],
+      "monitor_id": "100000000000000053",
+      "networkThrottlingType": 10,
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000040",
+      "timeout": 15,
+      "type": "HOMEPAGE",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ],
+      "website": "https://url-2.example.com/",
+      "website_type": 1
+    },
+    {
+      "asn": "64496",
+      "check_frequency": "15",
+      "created_time": "2026-12-08T16:19:11+0530",
+      "display_name": "monitor-33",
+      "last_updated_time": "2026-12-08T16:19:11+0530",
+      "monitor_groups": [
+        "100000000000000002",
+        "100000000000000036"
+      ],
+      "monitor_id": "100000000000000054",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "prefix": "192.0.2.1/24",
+      "state": 0,
+      "threshold_profile_id": "100000000000000011",
+      "type": "BGP",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "created_time": "2026-12-08T16:21:36+0530",
+      "display_name": "monitor-34",
+      "last_updated_time": "2026-12-08T16:21:41+0530",
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000019"
+      ],
+      "monitor_id": "100000000000000055",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "type": "BRANDREPUTATION",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "1440",
+      "created_time": "2026-12-08T16:19:48+0530",
+      "display_name": "monitor-19",
+      "domain_name": "host-2.example.com",
+      "expire_days": 30,
+      "http_protocol": "H1.1",
+      "ignore_domain_mismatch": false,
+      "ignore_trust": false,
+      "last_updated_time": "2026-12-08T16:19:48+0530",
+      "location_profile_id": "100000000000000001",
+      "monitor_id": "100000000000000056",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "port": "443",
+      "protocol": "HTTPS",
+      "start_tls": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000016",
+      "timeout": 30,
+      "type": "SSL_CERT",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "asn": "64496",
+      "check_frequency": "15",
+      "created_time": "2026-12-08T16:21:54+0530",
+      "display_name": "monitor-35",
+      "last_updated_time": "2026-12-08T16:21:54+0530",
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000009"
+      ],
+      "monitor_id": "100000000000000057",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "prefix": "192.0.2.1/24",
+      "state": 0,
+      "threshold_profile_id": "100000000000000011",
+      "type": "BGP",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:21:32+0530",
+      "display_name": "monitor-36",
+      "dns_host": "host-3.example.com",
+      "dns_port": "53",
+      "dnssec": false,
+      "domain_name": "host-14.example.com",
+      "last_updated_time": "2026-12-08T16:21:32+0530",
+      "location_profile_id": "100000000000000001",
+      "lookup_type": 5,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000012"
+      ],
+      "monitor_id": "100000000000000058",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000006",
+      "timeout": 15,
+      "type": "DNS",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "browser_type": 1,
+      "check_frequency": "10",
+      "created_time": "2026-12-08T16:21:17+0530",
+      "custom_headers": [
+        {
+          "name": "",
+          "value": ""
+        }
+      ],
+      "display_name": "monitor-37",
+      "http_method": "G",
+      "ignore_cert_err": true,
+      "ip_type": 2,
+      "last_updated_time": "2026-12-08T16:21:17+0530",
+      "location_profile_id": "100000000000000001",
+      "match_case": false,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000038"
+      ],
+      "monitor_id": "100000000000000059",
+      "networkThrottlingType": 10,
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000040",
+      "timeout": 15,
+      "type": "HOMEPAGE",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ],
+      "website": "https://url-5.example.com/",
+      "website_type": 1
+    },
+    {
+      "asn": "64496",
+      "check_frequency": "15",
+      "created_time": "2026-12-08T16:19:11+0530",
+      "display_name": "monitor-38",
+      "last_updated_time": "2026-12-08T16:19:11+0530",
+      "monitor_groups": [
+        "100000000000000002",
+        "100000000000000036"
+      ],
+      "monitor_id": "100000000000000060",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "prefix": "192.0.2.1/24",
+      "state": 0,
+      "threshold_profile_id": "100000000000000011",
+      "type": "BGP",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "1440",
+      "created_time": "2026-12-08T16:19:25+0530",
+      "display_name": "monitor-39",
+      "domain_name": "host-15.example.com",
+      "expire_days": 30,
+      "http_protocol": "H1.1",
+      "ignore_domain_mismatch": false,
+      "ignore_trust": false,
+      "last_updated_time": "2026-12-08T16:19:25+0530",
+      "location_profile_id": "100000000000000001",
+      "monitor_id": "100000000000000061",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "port": "443",
+      "protocol": "HTTPS",
+      "start_tls": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000016",
+      "timeout": 30,
+      "type": "SSL_CERT",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:19:27+0530",
+      "display_name": "monitor-40",
+      "dns_host": "host-1.example.com",
+      "dns_port": "53",
+      "dnssec": false,
+      "domain_name": "host-2.example.com",
+      "last_updated_time": "2026-12-08T16:19:27+0530",
+      "location_profile_id": "100000000000000001",
+      "lookup_type": 1,
+      "monitor_groups": [
+        "100000000000000002",
+        "100000000000000003"
+      ],
+      "monitor_id": "100000000000000062",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000006",
+      "timeout": 15,
+      "type": "DNS",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:21:33+0530",
+      "display_name": "monitor-41",
+      "dns_host": "host-8.example.com",
+      "dns_port": "53",
+      "dnssec": false,
+      "domain_name": "host-14.example.com",
+      "last_updated_time": "2026-12-08T16:21:33+0530",
+      "location_profile_id": "100000000000000001",
+      "lookup_type": 5,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000012"
+      ],
+      "monitor_id": "100000000000000063",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000006",
+      "timeout": 15,
+      "type": "DNS",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "asn": "64496",
+      "check_frequency": "15",
+      "created_time": "2026-12-08T16:21:55+0530",
+      "display_name": "monitor-42",
+      "last_updated_time": "2026-12-08T16:21:55+0530",
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000009"
+      ],
+      "monitor_id": "100000000000000064",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "prefix": "192.0.2.1/24",
+      "state": 0,
+      "threshold_profile_id": "100000000000000011",
+      "type": "BGP",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "browser_type": 1,
+      "check_frequency": "10",
+      "created_time": "2026-12-08T16:21:17+0530",
+      "custom_headers": [
+        {
+          "name": "",
+          "value": ""
+        }
+      ],
+      "display_name": "monitor-43",
+      "http_method": "G",
+      "ignore_cert_err": true,
+      "ip_type": 2,
+      "last_updated_time": "2026-12-08T16:21:17+0530",
+      "location_profile_id": "100000000000000001",
+      "match_case": false,
+      "monitor_groups": [
+        "100000000000000046",
+        "100000000000000008",
+        "100000000000000038"
+      ],
+      "monitor_id": "100000000000000065",
+      "networkThrottlingType": 10,
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000040",
+      "timeout": 15,
+      "type": "HOMEPAGE",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ],
+      "website": "https://url-6.example.com/",
+      "website_type": 1
+    },
+    {
+      "auth_method": "REDACTED",
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:19:26+0530",
+      "custom_headers": [
+        {
+          "name": "",
+          "value": ""
+        }
+      ],
+      "display_name": "monitor-27",
+      "follow_redirect": true,
+      "http_method": "G",
+      "http_protocol": "H1.1",
+      "ignore_cert_err": true,
+      "ip_type": 0,
+      "last_updated_time": "2026-12-08T16:19:26+0530",
+      "location_profile_id": "100000000000000001",
+      "match_case": false,
+      "monitor_id": "100000000000000066",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "probe_proxy_enabled": false,
+      "ssl_protocol": "Auto",
+      "state": 0,
+      "threshold_profile_id": "100000000000000045",
+      "timeout": 15,
+      "type": "URL",
+      "uptime_monitor": 0,
+      "use_alpn": false,
+      "use_name_server": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ],
+      "website": "https://url-3.example.com/"
+    },
+    {
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:19:27+0530",
+      "display_name": "monitor-44",
+      "dns_host": "host-1.example.com",
+      "dns_port": "53",
+      "dnssec": false,
+      "domain_name": "host-2.example.com",
+      "last_updated_time": "2026-12-08T16:19:27+0530",
+      "location_profile_id": "100000000000000001",
+      "lookup_type": 28,
+      "monitor_groups": [
+        "100000000000000002",
+        "100000000000000003"
+      ],
+      "monitor_id": "100000000000000067",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000006",
+      "timeout": 15,
+      "type": "DNS",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "created_time": "2026-12-08T16:21:36+0530",
+      "display_name": "monitor-45",
+      "last_updated_time": "2026-12-08T16:21:41+0530",
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000019"
+      ],
+      "monitor_id": "100000000000000068",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "type": "BRANDREPUTATION",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "asn": "64496",
+      "check_frequency": "15",
+      "created_time": "2026-12-08T16:21:56+0530",
+      "display_name": "monitor-46",
+      "last_updated_time": "2026-12-08T16:21:56+0530",
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000009"
+      ],
+      "monitor_id": "100000000000000069",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "prefix": "192.0.2.1/24",
+      "state": 0,
+      "threshold_profile_id": "100000000000000011",
+      "type": "BGP",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "1440",
+      "created_time": "2026-12-08T16:21:33+0530",
+      "display_name": "monitor-47",
+      "domain_name": "host-4.example.com",
+      "expire_days": 30,
+      "http_protocol": "H1.1",
+      "ignore_domain_mismatch": false,
+      "ignore_trust": false,
+      "last_updated_time": "2026-12-08T16:21:33+0530",
+      "location_profile_id": "100000000000000001",
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000014"
+      ],
+      "monitor_id": "100000000000000070",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "port": "443",
+      "protocol": "HTTPS",
+      "start_tls": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000016",
+      "timeout": 30,
+      "type": "SSL_CERT",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "created_time": "2026-12-08T16:21:39+0530",
+      "display_name": "monitor-48",
+      "last_updated_time": "2026-12-08T16:21:44+0530",
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000019"
+      ],
+      "monitor_id": "100000000000000071",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "type": "BRANDREPUTATION",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:21:31+0530",
+      "display_name": "monitor-49",
+      "dns_host": "host-3.example.com",
+      "dns_port": "53",
+      "dnssec": false,
+      "domain_name": "host-10.example.com",
+      "last_updated_time": "2026-12-08T16:21:31+0530",
+      "location_profile_id": "100000000000000001",
+      "lookup_type": 1,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000012"
+      ],
+      "monitor_id": "100000000000000072",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000006",
+      "timeout": 15,
+      "type": "DNS",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "auth_method": "REDACTED",
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:21:35+0530",
+      "custom_headers": [
+        {
+          "name": "",
+          "value": ""
+        }
+      ],
+      "display_name": "monitor-50",
+      "follow_redirect": true,
+      "http_method": "G",
+      "ignore_cert_err": false,
+      "ip_type": 0,
+      "last_updated_time": "2026-12-08T16:21:35+0530",
+      "location_profile_id": "100000000000000001",
+      "match_case": false,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000073"
+      ],
+      "monitor_id": "100000000000000074",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "probe_proxy_enabled": false,
+      "ssl_protocol": "Auto",
+      "state": 0,
+      "threshold_profile_id": "100000000000000045",
+      "timeout": 15,
+      "type": "URL",
+      "uptime_monitor": 0,
+      "use_alpn": false,
+      "use_name_server": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ],
+      "website": "https://url-7.example.com/"
+    },
+    {
+      "browser_type": 1,
+      "check_frequency": "10",
+      "created_time": "2026-12-08T16:21:16+0530",
+      "custom_headers": [
+        {
+          "name": "",
+          "value": ""
+        }
+      ],
+      "display_name": "monitor-51",
+      "http_method": "G",
+      "ignore_cert_err": true,
+      "ip_type": 2,
+      "last_updated_time": "2026-12-08T16:21:16+0530",
+      "location_profile_id": "100000000000000001",
+      "match_case": false,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000038"
+      ],
+      "monitor_id": "100000000000000075",
+      "networkThrottlingType": 10,
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000040",
+      "timeout": 15,
+      "type": "HOMEPAGE",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ],
+      "website": "https://url-8.example.com/",
+      "website_type": 1
+    },
+    {
+      "asn": "64496",
+      "check_frequency": "15",
+      "created_time": "2026-12-08T16:19:04+0530",
+      "display_name": "monitor-52",
+      "last_updated_time": "2026-12-08T16:19:04+0530",
+      "monitor_groups": [
+        "100000000000000002",
+        "100000000000000036"
+      ],
+      "monitor_id": "100000000000000076",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "prefix": "2001:db8::1::/45",
+      "state": 0,
+      "threshold_profile_id": "100000000000000011",
+      "type": "BGP",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:21:31+0530",
+      "display_name": "monitor-53",
+      "dns_host": "host-3.example.com",
+      "dns_port": "53",
+      "dnssec": false,
+      "domain_name": "host-10.example.com",
+      "last_updated_time": "2026-12-08T16:21:31+0530",
+      "location_profile_id": "100000000000000001",
+      "lookup_type": 15,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000012"
+      ],
+      "monitor_id": "100000000000000077",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000006",
+      "timeout": 15,
+      "type": "DNS",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "auth_method": "REDACTED",
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:21:35+0530",
+      "custom_headers": [
+        {
+          "name": "",
+          "value": ""
+        }
+      ],
+      "display_name": "monitor-54",
+      "follow_redirect": true,
+      "http_method": "G",
+      "ignore_cert_err": false,
+      "ip_type": 0,
+      "last_updated_time": "2026-12-08T16:21:35+0530",
+      "location_profile_id": "100000000000000001",
+      "match_case": false,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000073"
+      ],
+      "monitor_id": "100000000000000078",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "probe_proxy_enabled": false,
+      "ssl_protocol": "Auto",
+      "state": 0,
+      "threshold_profile_id": "100000000000000045",
+      "timeout": 15,
+      "type": "URL",
+      "uptime_monitor": 0,
+      "use_alpn": false,
+      "use_name_server": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ],
+      "website": "https://url-1.example.com/"
+    },
+    {
+      "asn": "64496",
+      "check_frequency": "15",
+      "created_time": "2026-12-08T16:19:05+0530",
+      "display_name": "monitor-55",
+      "last_updated_time": "2026-12-08T16:19:05+0530",
+      "monitor_groups": [
+        "100000000000000002",
+        "100000000000000036"
+      ],
+      "monitor_id": "100000000000000079",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "prefix": "2001:db8::1::/45",
+      "state": 0,
+      "threshold_profile_id": "100000000000000011",
+      "type": "BGP",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:21:40+0530",
+      "display_name": "monitor-56",
+      "last_updated_time": "2026-12-08T16:21:40+0530",
+      "location_profile_id": "100000000000000001",
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000080"
+      ],
+      "monitor_id": "100000000000000081",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000082",
+      "timeout": 15,
+      "type": "ISP",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "browser_type": 1,
+      "check_frequency": "10",
+      "created_time": "2026-12-08T16:21:16+0530",
+      "custom_headers": [
+        {
+          "name": "",
+          "value": ""
+        }
+      ],
+      "display_name": "monitor-57",
+      "http_method": "G",
+      "ignore_cert_err": true,
+      "ip_type": 2,
+      "last_updated_time": "2026-12-08T16:21:16+0530",
+      "location_profile_id": "100000000000000001",
+      "match_case": false,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000038"
+      ],
+      "monitor_id": "100000000000000083",
+      "networkThrottlingType": 10,
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000040",
+      "timeout": 15,
+      "type": "HOMEPAGE",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ],
+      "website": "https://url-9.example.com/",
+      "website_type": 1
+    },
+    {
+      "asn": "64496",
+      "check_frequency": "15",
+      "created_time": "2026-12-08T16:21:34+0530",
+      "display_name": "monitor-58",
+      "last_updated_time": "2026-12-08T16:21:34+0530",
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000009"
+      ],
+      "monitor_id": "100000000000000084",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "prefix": "192.0.2.1/23",
+      "state": 0,
+      "threshold_profile_id": "100000000000000011",
+      "type": "BGP",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:21:31+0530",
+      "display_name": "monitor-59",
+      "dns_host": "host-8.example.com",
+      "dns_port": "53",
+      "dnssec": false,
+      "domain_name": "host-10.example.com",
+      "last_updated_time": "2026-12-08T16:21:31+0530",
+      "location_profile_id": "100000000000000001",
+      "lookup_type": 1,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000012"
+      ],
+      "monitor_id": "100000000000000085",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000006",
+      "timeout": 15,
+      "type": "DNS",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "auth_method": "REDACTED",
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:21:35+0530",
+      "custom_headers": [
+        {
+          "name": "",
+          "value": ""
+        }
+      ],
+      "display_name": "monitor-60",
+      "follow_redirect": true,
+      "http_method": "G",
+      "ignore_cert_err": false,
+      "ip_type": 0,
+      "last_updated_time": "2026-12-08T16:21:35+0530",
+      "location_profile_id": "100000000000000001",
+      "match_case": false,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000073"
+      ],
+      "monitor_id": "100000000000000086",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "probe_proxy_enabled": false,
+      "ssl_protocol": "Auto",
+      "state": 0,
+      "threshold_profile_id": "100000000000000045",
+      "timeout": 15,
+      "type": "URL",
+      "uptime_monitor": 0,
+      "use_alpn": false,
+      "use_name_server": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ],
+      "website": "https://url-4.example.com/"
+    },
+    {
+      "asn": "64496",
+      "check_frequency": "15",
+      "created_time": "2026-12-08T16:19:06+0530",
+      "display_name": "monitor-61",
+      "last_updated_time": "2026-12-08T16:19:06+0530",
+      "monitor_groups": [
+        "100000000000000002",
+        "100000000000000036"
+      ],
+      "monitor_id": "100000000000000087",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "prefix": "2001:db8::1::/44",
+      "state": 0,
+      "threshold_profile_id": "100000000000000011",
+      "type": "BGP",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "asn": "64496",
+      "check_frequency": "15",
+      "created_time": "2026-12-08T16:21:36+0530",
+      "display_name": "monitor-62",
+      "last_updated_time": "2026-12-08T16:21:36+0530",
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000009"
+      ],
+      "monitor_id": "100000000000000088",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "prefix": "192.0.2.1/23",
+      "state": 0,
+      "threshold_profile_id": "100000000000000011",
+      "type": "BGP",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "browser_type": 1,
+      "check_frequency": "10",
+      "created_time": "2026-12-08T16:21:16+0530",
+      "custom_headers": [
+        {
+          "name": "",
+          "value": ""
+        }
+      ],
+      "display_name": "monitor-63",
+      "http_method": "G",
+      "ignore_cert_err": true,
+      "ip_type": 2,
+      "last_updated_time": "2026-12-08T16:21:16+0530",
+      "location_profile_id": "100000000000000001",
+      "match_case": false,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000038"
+      ],
+      "monitor_id": "100000000000000089",
+      "networkThrottlingType": 10,
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000040",
+      "timeout": 15,
+      "type": "HOMEPAGE",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ],
+      "website": "https://url-10.example.com/",
+      "website_type": 1
+    },
+    {
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:21:31+0530",
+      "display_name": "monitor-64",
+      "dns_host": "host-8.example.com",
+      "dns_port": "53",
+      "dnssec": false,
+      "domain_name": "host-10.example.com",
+      "last_updated_time": "2026-12-08T16:21:31+0530",
+      "location_profile_id": "100000000000000001",
+      "lookup_type": 15,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000012"
+      ],
+      "monitor_id": "100000000000000090",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000006",
+      "timeout": 15,
+      "type": "DNS",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "auth_method": "REDACTED",
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:21:35+0530",
+      "custom_headers": [
+        {
+          "name": "",
+          "value": ""
+        }
+      ],
+      "display_name": "monitor-65",
+      "follow_redirect": true,
+      "http_method": "G",
+      "ignore_cert_err": false,
+      "ip_type": 0,
+      "last_updated_time": "2026-12-08T16:21:35+0530",
+      "location_profile_id": "100000000000000001",
+      "match_case": false,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000073"
+      ],
+      "monitor_id": "100000000000000091",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "probe_proxy_enabled": false,
+      "ssl_protocol": "Auto",
+      "state": 0,
+      "threshold_profile_id": "100000000000000045",
+      "timeout": 15,
+      "type": "URL",
+      "uptime_monitor": 0,
+      "use_alpn": false,
+      "use_name_server": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ],
+      "website": "https://url-5.example.com/"
+    },
+    {
+      "asn": "64496",
+      "check_frequency": "15",
+      "created_time": "2026-12-08T16:19:06+0530",
+      "display_name": "monitor-66",
+      "last_updated_time": "2026-12-08T16:19:06+0530",
+      "monitor_groups": [
+        "100000000000000002",
+        "100000000000000036"
+      ],
+      "monitor_id": "100000000000000092",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "prefix": "192.0.2.1/20",
+      "state": 0,
+      "threshold_profile_id": "100000000000000011",
+      "type": "BGP",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "60",
+      "created_time": "2026-12-08T16:21:26+0530",
+      "customDomainList": [
+        {
+          "name": ""
+        }
+      ],
+      "display_name": "monitor-67",
+      "last_updated_time": "2026-12-08T16:22:23+0530",
+      "location_profile_id": "100000000000000001",
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000093"
+      ],
+      "monitor_id": "100000000000000094",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "type": "WEBSITEDEFACEMENT",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ],
+      "webpage_list": [
+        {
+          "LinkId": "100000000000000095",
+          "page_name": "/page-1",
+          "page_url": "https://host-16.example.com/",
+          "update_type": false
+        },
+        {
+          "LinkId": "100000000000000096",
+          "page_name": "/page-2",
+          "page_url": "https://host-16.example.com/",
+          "update_type": false
+        },
+        {
+          "LinkId": "100000000000000097",
+          "page_name": "/page-3",
+          "page_url": "https://host-16.example.com/",
+          "update_type": false
+        },
+        {
+          "LinkId": "100000000000000098",
+          "page_name": "/page-4",
+          "page_url": "https://host-16.example.com/",
+          "update_type": false
+        },
+        {
+          "LinkId": "100000000000000099",
+          "page_name": "/page-5",
+          "page_url": "https://host-17.example.com/",
+          "update_type": false
+        },
+        {
+          "LinkId": "100000000000000100",
+          "page_name": "/page-6",
+          "page_url": "https://host-16.example.com/",
+          "update_type": false
+        },
+        {
+          "LinkId": "100000000000000101",
+          "page_name": "/page-7",
+          "page_url": "https://host-18.example.com/",
+          "update_type": false
+        },
+        {
+          "LinkId": "100000000000000102",
+          "page_name": "/page-8",
+          "page_url": "https://host-16.example.com/",
+          "update_type": false
+        },
+        {
+          "LinkId": "100000000000000103",
+          "page_name": "/page-9",
+          "page_url": "https://host-19.example.com/",
+          "update_type": false
+        },
+        {
+          "LinkId": "100000000000000104",
+          "page_name": "/page-10",
+          "page_url": "https://host-16.example.com/",
+          "update_type": false
+        },
+        {
+          "LinkId": "100000000000000105",
+          "page_name": "/page-11",
+          "page_url": "https://host-20.example.com/",
+          "update_type": false
+        },
+        {
+          "LinkId": "100000000000000106",
+          "page_name": "/page-12",
+          "page_url": "https://host-21.example.com/",
+          "update_type": false
+        },
+        {
+          "LinkId": "100000000000000107",
+          "page_name": "/page-13",
+          "page_url": "https://host-16.example.com/",
+          "update_type": false
+        },
+        {
+          "LinkId": "100000000000000108",
+          "page_name": "/page-14",
+          "page_url": "https://host-22.example.com/",
+          "update_type": false
+        },
+        {
+          "LinkId": "100000000000000109",
+          "page_name": "/page-15",
+          "page_url": "https://host-16.example.com/",
+          "update_type": false
+        },
+        {
+          "LinkId": "100000000000000110",
+          "page_name": "/page-16",
+          "page_url": "https://host-23.example.com/",
+          "update_type": false
+        },
+        {
+          "LinkId": "100000000000000111",
+          "page_name": "/page-17",
+          "page_url": "https://host-16.example.com/",
+          "update_type": false
+        }
+      ],
+      "website": "https://url-6.example.com/"
+    },
+    {
+      "asn": "64496",
+      "check_frequency": "15",
+      "created_time": "2026-12-08T16:21:42+0530",
+      "display_name": "monitor-68",
+      "last_updated_time": "2026-12-08T16:21:42+0530",
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000009"
+      ],
+      "monitor_id": "100000000000000112",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "prefix": "192.0.2.1/24",
+      "state": 0,
+      "threshold_profile_id": "100000000000000011",
+      "type": "BGP",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:21:31+0530",
+      "display_name": "monitor-69",
+      "dns_host": "host-3.example.com",
+      "dns_port": "53",
+      "dnssec": false,
+      "domain_name": "host-11.example.com",
+      "last_updated_time": "2026-12-08T16:21:31+0530",
+      "location_profile_id": "100000000000000001",
+      "lookup_type": 5,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000012"
+      ],
+      "monitor_id": "100000000000000113",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000006",
+      "timeout": 15,
+      "type": "DNS",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "browser_type": 1,
+      "check_frequency": "10",
+      "created_time": "2026-12-08T16:21:16+0530",
+      "custom_headers": [
+        {
+          "name": "",
+          "value": ""
+        }
+      ],
+      "display_name": "monitor-70",
+      "http_method": "G",
+      "ignore_cert_err": true,
+      "ip_type": 2,
+      "last_updated_time": "2026-12-08T16:21:16+0530",
+      "location_profile_id": "100000000000000001",
+      "match_case": false,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000038"
+      ],
+      "monitor_id": "100000000000000114",
+      "networkThrottlingType": 10,
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000040",
+      "timeout": 15,
+      "type": "HOMEPAGE",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ],
+      "website": "https://url-7.example.com/",
+      "website_type": 1
+    },
+    {
+      "asn": "64496",
+      "check_frequency": "15",
+      "created_time": "2026-12-08T16:19:07+0530",
+      "display_name": "monitor-71",
+      "last_updated_time": "2026-12-08T16:19:07+0530",
+      "monitor_groups": [
+        "100000000000000002",
+        "100000000000000036"
+      ],
+      "monitor_id": "100000000000000115",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "prefix": "192.0.2.1/20",
+      "state": 0,
+      "threshold_profile_id": "100000000000000011",
+      "type": "BGP",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "asn": "64496",
+      "check_frequency": "15",
+      "created_time": "2026-12-08T16:21:43+0530",
+      "display_name": "monitor-72",
+      "last_updated_time": "2026-12-08T16:21:43+0530",
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000009"
+      ],
+      "monitor_id": "100000000000000116",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "prefix": "192.0.2.1/24",
+      "state": 0,
+      "threshold_profile_id": "100000000000000011",
+      "type": "BGP",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:21:32+0530",
+      "display_name": "monitor-73",
+      "dns_host": "host-8.example.com",
+      "dns_port": "53",
+      "dnssec": false,
+      "domain_name": "host-11.example.com",
+      "last_updated_time": "2026-12-08T16:21:32+0530",
+      "location_profile_id": "100000000000000001",
+      "lookup_type": 5,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000012"
+      ],
+      "monitor_id": "100000000000000117",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000006",
+      "timeout": 15,
+      "type": "DNS",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:21:30+0530",
+      "display_name": "monitor-74",
+      "dns_host": "host-8.example.com",
+      "dns_port": "53",
+      "dnssec": false,
+      "domain_name": "host-5.example.com",
+      "last_updated_time": "2026-12-08T16:21:30+0530",
+      "location_profile_id": "100000000000000001",
+      "lookup_type": 5,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000012"
+      ],
+      "monitor_id": "100000000000000118",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000006",
+      "timeout": 15,
+      "type": "DNS",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "created_time": "2026-12-08T16:19:28+0530",
+      "display_name": "monitor-75",
+      "domain_name": "host-2.example.com",
+      "expire_days": 30,
+      "host_name": "",
+      "ignore_registry_date": true,
+      "last_updated_time": "2026-12-08T16:19:28+0530",
+      "location_profile_id": "100000000000000001",
+      "match_case": false,
+      "monitor_groups": [
+        "100000000000000002",
+        "100000000000000119"
+      ],
+      "monitor_id": "100000000000000120",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "port": "43",
+      "protocol": "CUSTOM",
+      "state": 0,
+      "timeout": 15,
+      "type": "DOMAINEXPIRY",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "1440",
+      "created_time": "2026-12-08T16:21:33+0530",
+      "display_name": "monitor-76",
+      "domain_name": "host-12.example.com",
+      "expire_days": 30,
+      "http_protocol": "H1.1",
+      "ignore_domain_mismatch": false,
+      "ignore_trust": false,
+      "last_updated_time": "2026-12-08T16:21:33+0530",
+      "location_profile_id": "100000000000000001",
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000014"
+      ],
+      "monitor_id": "100000000000000121",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "port": "443",
+      "protocol": "HTTPS",
+      "start_tls": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000016",
+      "timeout": 30,
+      "type": "SSL_CERT",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "created_time": "2026-12-08T16:21:39+0530",
+      "display_name": "monitor-77",
+      "last_updated_time": "2026-12-08T16:21:44+0530",
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000019"
+      ],
+      "monitor_id": "100000000000000122",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "type": "BRANDREPUTATION",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:19:29+0530",
+      "display_name": "monitor-78",
+      "last_updated_time": "2026-12-08T16:19:29+0530",
+      "location_profile_id": "100000000000000001",
+      "monitor_groups": [
+        "100000000000000002",
+        "100000000000000123"
+      ],
+      "monitor_id": "100000000000000124",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000082",
+      "timeout": 15,
+      "type": "ISP",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:21:31+0530",
+      "display_name": "monitor-79",
+      "dns_host": "host-8.example.com",
+      "dns_port": "53",
+      "dnssec": false,
+      "domain_name": "host-7.example.com",
+      "last_updated_time": "2026-12-08T16:21:31+0530",
+      "location_profile_id": "100000000000000001",
+      "lookup_type": 5,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000012"
+      ],
+      "monitor_id": "100000000000000125",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000006",
+      "timeout": 15,
+      "type": "DNS",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "1440",
+      "created_time": "2026-12-08T16:21:33+0530",
+      "display_name": "monitor-80",
+      "domain_name": "host-14.example.com",
+      "expire_days": 30,
+      "http_protocol": "H1.1",
+      "ignore_domain_mismatch": false,
+      "ignore_trust": false,
+      "last_updated_time": "2026-12-08T16:21:33+0530",
+      "location_profile_id": "100000000000000001",
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000014"
+      ],
+      "monitor_id": "100000000000000126",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "port": "443",
+      "protocol": "HTTPS",
+      "start_tls": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000016",
+      "timeout": 30,
+      "type": "SSL_CERT",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "auth_method": "REDACTED",
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:20:10+0530",
+      "custom_headers": [
+        {
+          "name": "",
+          "value": ""
+        }
+      ],
+      "display_name": "monitor-81",
+      "follow_redirect": true,
+      "http_method": "G",
+      "http_protocol": "H1.1",
+      "ignore_cert_err": false,
+      "ip_type": 0,
+      "last_updated_time": "2026-12-08T16:20:10+0530",
+      "location_profile_id": "100000000000000001",
+      "match_case": false,
+      "monitor_id": "100000000000000127",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "probe_proxy_enabled": false,
+      "ssl_protocol": "Auto",
+      "state": 0,
+      "threshold_profile_id": "100000000000000045",
+      "timeout": 15,
+      "type": "URL",
+      "uptime_monitor": 0,
+      "use_alpn": false,
+      "use_name_server": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ],
+      "website": "https://url-6.example.com/"
+    },
+    {
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:21:31+0530",
+      "display_name": "monitor-82",
+      "dns_host": "host-3.example.com",
+      "dns_port": "53",
+      "dnssec": false,
+      "domain_name": "host-7.example.com",
+      "last_updated_time": "2026-12-08T16:21:31+0530",
+      "location_profile_id": "100000000000000001",
+      "lookup_type": 5,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000012"
+      ],
+      "monitor_id": "100000000000000128",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000006",
+      "timeout": 15,
+      "type": "DNS",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "auth_method": "REDACTED",
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:21:34+0530",
+      "custom_headers": [
+        {
+          "name": "",
+          "value": ""
+        }
+      ],
+      "display_name": "monitor-83",
+      "follow_redirect": true,
+      "http_method": "G",
+      "ignore_cert_err": false,
+      "ip_type": 0,
+      "last_updated_time": "2026-12-08T16:21:34+0530",
+      "location_profile_id": "100000000000000001",
+      "match_case": false,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000073"
+      ],
+      "monitor_id": "100000000000000129",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "probe_proxy_enabled": false,
+      "ssl_protocol": "Auto",
+      "state": 0,
+      "threshold_profile_id": "100000000000000045",
+      "timeout": 15,
+      "type": "URL",
+      "uptime_monitor": 0,
+      "use_alpn": false,
+      "use_name_server": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ],
+      "website": "https://url-8.example.com/"
+    },
+    {
+      "auth_method": "REDACTED",
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:20:18+0530",
+      "custom_headers": [
+        {
+          "name": "",
+          "value": ""
+        }
+      ],
+      "display_name": "monitor-84",
+      "follow_redirect": true,
+      "http_method": "G",
+      "http_protocol": "H1.1",
+      "ignore_cert_err": false,
+      "ip_type": 0,
+      "last_updated_time": "2026-12-08T16:20:18+0530",
+      "location_profile_id": "100000000000000001",
+      "match_case": false,
+      "monitor_id": "100000000000000130",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "probe_proxy_enabled": false,
+      "ssl_protocol": "Auto",
+      "state": 0,
+      "threshold_profile_id": "100000000000000045",
+      "timeout": 15,
+      "type": "URL",
+      "uptime_monitor": 0,
+      "use_alpn": false,
+      "use_name_server": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ],
+      "website": "https://url-6.example.com/"
+    },
+    {
+      "asn": "64496",
+      "check_frequency": "15",
+      "created_time": "2026-12-08T16:19:02+0530",
+      "display_name": "monitor-85",
+      "last_updated_time": "2026-12-08T16:19:02+0530",
+      "monitor_groups": [
+        "100000000000000002",
+        "100000000000000036"
+      ],
+      "monitor_id": "100000000000000131",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "prefix": "192.0.2.1/20",
+      "state": 0,
+      "threshold_profile_id": "100000000000000011",
+      "type": "BGP",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:21:31+0530",
+      "display_name": "monitor-86",
+      "dns_host": "host-3.example.com",
+      "dns_port": "53",
+      "dnssec": false,
+      "domain_name": "host-9.example.com",
+      "last_updated_time": "2026-12-08T16:21:31+0530",
+      "location_profile_id": "100000000000000001",
+      "lookup_type": 5,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000012"
+      ],
+      "monitor_id": "100000000000000132",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000006",
+      "timeout": 15,
+      "type": "DNS",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "auth_method": "REDACTED",
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:21:34+0530",
+      "custom_headers": [
+        {
+          "name": "",
+          "value": ""
+        }
+      ],
+      "display_name": "monitor-87",
+      "follow_redirect": true,
+      "http_method": "G",
+      "ignore_cert_err": false,
+      "ip_type": 0,
+      "last_updated_time": "2026-12-08T16:21:34+0530",
+      "location_profile_id": "100000000000000001",
+      "match_case": false,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000073"
+      ],
+      "monitor_id": "100000000000000133",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "probe_proxy_enabled": false,
+      "ssl_protocol": "Auto",
+      "state": 0,
+      "threshold_profile_id": "100000000000000045",
+      "timeout": 15,
+      "type": "URL",
+      "uptime_monitor": 0,
+      "use_alpn": false,
+      "use_name_server": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ],
+      "website": "https://url-9.example.com/"
+    },
+    {
+      "asn": "64496",
+      "check_frequency": "15",
+      "created_time": "2026-12-08T16:19:03+0530",
+      "display_name": "monitor-88",
+      "last_updated_time": "2026-12-08T16:19:03+0530",
+      "monitor_groups": [
+        "100000000000000002",
+        "100000000000000036"
+      ],
+      "monitor_id": "100000000000000134",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "prefix": "192.0.2.1/24",
+      "state": 0,
+      "threshold_profile_id": "100000000000000011",
+      "type": "BGP",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:21:31+0530",
+      "display_name": "monitor-89",
+      "dns_host": "host-8.example.com",
+      "dns_port": "53",
+      "dnssec": false,
+      "domain_name": "host-9.example.com",
+      "last_updated_time": "2026-12-08T16:21:31+0530",
+      "location_profile_id": "100000000000000001",
+      "lookup_type": 5,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000012"
+      ],
+      "monitor_id": "100000000000000135",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "state": 0,
+      "threshold_profile_id": "100000000000000006",
+      "timeout": 15,
+      "type": "DNS",
+      "uptime_monitor": 0,
+      "use_ipv6": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "auth_method": "REDACTED",
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:21:34+0530",
+      "custom_headers": [
+        {
+          "name": "",
+          "value": ""
+        }
+      ],
+      "display_name": "monitor-90",
+      "follow_redirect": true,
+      "http_method": "G",
+      "ignore_cert_err": false,
+      "ip_type": 0,
+      "last_updated_time": "2026-12-08T16:21:34+0530",
+      "location_profile_id": "100000000000000001",
+      "match_case": false,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000073"
+      ],
+      "monitor_id": "100000000000000136",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "probe_proxy_enabled": false,
+      "ssl_protocol": "Auto",
+      "state": 0,
+      "threshold_profile_id": "100000000000000045",
+      "timeout": 15,
+      "type": "URL",
+      "uptime_monitor": 0,
+      "use_alpn": false,
+      "use_name_server": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ],
+      "website": "https://url-10.example.com/"
+    },
+    {
+      "asn": "64496",
+      "check_frequency": "15",
+      "created_time": "2026-12-08T16:19:04+0530",
+      "display_name": "monitor-91",
+      "last_updated_time": "2026-12-08T16:19:04+0530",
+      "monitor_groups": [
+        "100000000000000002",
+        "100000000000000036"
+      ],
+      "monitor_id": "100000000000000137",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "prefix": "192.0.2.1/24",
+      "state": 0,
+      "threshold_profile_id": "100000000000000011",
+      "type": "BGP",
+      "uptime_monitor": 0,
+      "user_group_ids": [
+        "100000000000000007"
+      ]
+    },
+    {
+      "auth_method": "REDACTED",
+      "check_frequency": "5",
+      "created_time": "2026-12-08T16:21:17+0530",
+      "custom_headers": [
+        {
+          "name": "",
+          "value": ""
+        }
+      ],
+      "display_name": "monitor-84",
+      "follow_redirect": true,
+      "http_method": "G",
+      "http_protocol": "H1.1",
+      "ignore_cert_err": false,
+      "ip_type": 0,
+      "last_updated_time": "2026-12-08T16:21:17+0530",
+      "location_profile_id": "100000000000000001",
+      "match_case": false,
+      "monitor_groups": [
+        "100000000000000008",
+        "100000000000000073"
+      ],
+      "monitor_id": "100000000000000138",
+      "notification_profile_id": "100000000000000005",
+      "perform_automation": false,
+      "probe_proxy_enabled": false,
+      "ssl_protocol": "Auto",
+      "state": 0,
+      "threshold_profile_id": "100000000000000045",
+      "timeout": 15,
+      "type": "URL",
+      "uptime_monitor": 0,
+      "use_alpn": false,
+      "use_name_server": false,
+      "user_group_ids": [
+        "100000000000000007"
+      ],
+      "website": "https://url-6.example.com/"
+    }
+  ]
+}
