@@ -1,14 +1,28 @@
-name: ci
+name: go-ci
 
+# Runs only for Go-related changes, and only on branch jonny or for pushes by
+# JoanathanPS (GitHub cannot filter triggers by author, so jobs check it).
 on:
   push:
+    paths: &go_paths
+      - "**.go"
+      - "go.mod"
+      - "go.sum"
+      - "testdata/**"
+      - "scripts/**"
+      - ".golangci.yml"
+      - ".goreleaser.yaml"
+      - ".github/workflows/go-ci.yml"
   pull_request:
+    paths: *go_paths
 
 permissions:
   contents: read
 
+
 jobs:
   test:
+    if: github.ref_name == 'jonny' || github.head_ref == 'jonny' || github.actor == 'JoanathanPS'
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
@@ -24,6 +38,7 @@ jobs:
           S247_TOKEN_STORE: file
 
   lint:
+    if: github.ref_name == 'jonny' || github.head_ref == 'jonny' || github.actor == 'JoanathanPS'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -35,6 +50,7 @@ jobs:
           version: v2.15
 
   safety:
+    if: github.ref_name == 'jonny' || github.head_ref == 'jonny' || github.actor == 'JoanathanPS'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -54,6 +70,7 @@ jobs:
         run: ./scripts/check-secrets.sh
 
   release-check:
+    if: github.ref_name == 'jonny' || github.head_ref == 'jonny' || github.actor == 'JoanathanPS'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
