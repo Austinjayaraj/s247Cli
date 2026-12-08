@@ -61,6 +61,16 @@ type Renderer struct {
 	Out    io.Writer
 	Err    io.Writer
 	Agent  string // detected agent, "" for humans
+	// Pretty indents JSON on stdout by 2 spaces. Errors and notices on
+	// stderr stay one line.
+	Pretty bool
+}
+
+// PrettyJSON reports whether stdout JSON should be indented: forced by
+// --pretty, otherwise only for a person at a terminal (never for an agent
+// or a pipe).
+func PrettyJSON(flag, isTTY bool, agent string) bool {
+	return flag || (isTTY && agent == "")
 }
 
 // Write renders data. Columns (optional) fix table column order.
@@ -76,7 +86,13 @@ func (r *Renderer) Write(data any, meta *Meta, columns ...string) error {
 	case Table:
 		return writeTable(r.Out, toPlain(data), columns)
 	default:
-		b, err := json.Marshal(Envelope{Data: data, Meta: meta})
+		var b []byte
+		var err error
+		if r.Pretty {
+			b, err = json.MarshalIndent(Envelope{Data: data, Meta: meta}, "", "  ")
+		} else {
+			b, err = json.Marshal(Envelope{Data: data, Meta: meta})
+		}
 		if err != nil {
 			return err
 		}

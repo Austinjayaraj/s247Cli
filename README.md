@@ -93,6 +93,8 @@ s247cli api /monitors/status/count
 - The format is JSON when stdout is piped or an AI agent is detected, and a table in a
   terminal. Override it with `-o json|yaml|table` or `S247_OUTPUT`. `S247_AGENT=1` or
   `S247_AGENT=0` forces agent or human mode.
+- JSON is indented by 2 spaces when a person runs it in a terminal (`-o json`), and compact
+  when piped or run by an agent. `--pretty` forces indentation. Errors on stderr stay one line.
 - Lists return at most 100 items by default. `meta.truncated` tells you when there were more.
   Change the cap with `--limit N`, where `0` means no limit. `logs search` is the exception: it takes 1 to 1000.
 - `--full`, on `monitors`, `dashboards` and `logs search`, returns the API's own records unchanged

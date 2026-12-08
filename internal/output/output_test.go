@@ -128,3 +128,30 @@ func TestWriteError(t *testing.T) {
 type errTest struct{}
 
 func (errTest) Error() string { return "boom" }
+
+func TestPrettyJSON(t *testing.T) {
+	for _, tc := range []struct {
+		flag, tty bool
+		agent     string
+		want      bool
+	}{
+		{false, true, "", true},
+		{false, false, "", false},
+		{false, true, "claude-code", false},
+		{true, false, "", true},
+		{true, true, "generic", true},
+	} {
+		if got := PrettyJSON(tc.flag, tc.tty, tc.agent); got != tc.want {
+			t.Errorf("PrettyJSON(%v,%v,%q)=%v want %v", tc.flag, tc.tty, tc.agent, got, tc.want)
+		}
+	}
+	var b strings.Builder
+	r := &Renderer{Format: JSON, Out: &b, Pretty: true}
+	if err := r.Write(map[string]int{"a": 1}, &Meta{Count: 1}); err != nil {
+		t.Fatal(err)
+	}
+	want := "{\n  \"data\": {\n    \"a\": 1\n  },\n  \"meta\": {\n    \"count\": 1,\n    \"truncated\": false\n  }\n}\n"
+	if b.String() != want {
+		t.Errorf("pretty output:\n%s\nwant:\n%s", b.String(), want)
+	}
+}

@@ -82,6 +82,7 @@ type globalFlags struct {
 	output  string
 	profile string
 	dc      string
+	pretty  bool
 }
 
 // NewRootCmd builds the full command tree.
@@ -104,7 +105,8 @@ func newRoot(deps *Deps) (*cobra.Command, *app) {
 dashboards and logs. It is read-only.
 
 Output: compact JSON on stdout when piped or run by an AI agent, a table in an
-interactive terminal. Force a format with -o json|yaml|table.
+interactive terminal. Force a format with -o json|yaml|table. JSON is indented
+on a terminal (unless an agent is detected); --pretty forces indentation.
 Success is one JSON document: {"data":...,"meta":{...}}.
 Errors go to stderr as {"error":{"code","message","hint"}}.
 
@@ -129,6 +131,7 @@ Agents: run "s247cli schema" for every command, flag and output shape.`,
 	pf := root.PersistentFlags()
 	pf.StringVarP(&a.flags.output, "output", "o", "", "output format: json, yaml, table (default: json when piped or run by an agent, else table)")
 	pf.StringVar(&a.flags.profile, "profile", "", "named profile from the config file (env S247_PROFILE)")
+	pf.BoolVar(&a.flags.pretty, "pretty", false, "indent JSON by 2 spaces (default: indented on a terminal, compact when piped or run by an agent)")
 	pf.StringVar(&a.flags.dc, "dc", "", "data center: "+strings.Join(dc.Codes(), ", ")+" (env S247_DC)")
 
 	root.AddCommand(newAuthCmd(a), newCurrentStatusCmd(a), newMonitorsCmd(a), newReportsCmd(a), newLogsCmd(a), newDashboardsCmd(a), newAPICmd(a), newSchemaCmd(a), newVersionCmd(a))
@@ -138,7 +141,8 @@ Agents: run "s247cli schema" for every command, flag and output shape.`,
 func (a *app) init(cmd *cobra.Command) error {
 	a.agent = output.DetectAgent(a.deps.Env)
 	format, err := output.Resolve(a.flags.output, a.deps.Env, a.deps.IsTTY(), a.agent)
-	a.render = &output.Renderer{Format: output.JSON, Out: cmd.OutOrStdout(), Err: cmd.ErrOrStderr(), Agent: a.agent}
+	a.render = &output.Renderer{Format: output.JSON, Out: cmd.OutOrStdout(), Err: cmd.ErrOrStderr(), Agent: a.agent,
+		Pretty: output.PrettyJSON(a.flags.pretty, a.deps.IsTTY(), a.agent)}
 	if err != nil {
 		return err
 	}
@@ -170,7 +174,8 @@ func (a *app) renderer(cmd *cobra.Command) *output.Renderer {
 	if err != nil {
 		f = output.JSON
 	}
-	return &output.Renderer{Format: f, Out: cmd.OutOrStdout(), Err: cmd.ErrOrStderr(), Agent: agent}
+	return &output.Renderer{Format: f, Out: cmd.OutOrStdout(), Err: cmd.ErrOrStderr(), Agent: agent,
+		Pretty: output.PrettyJSON(a.flags.pretty, a.deps.IsTTY(), agent)}
 }
 
 func (a *app) manager() *auth.Manager {
