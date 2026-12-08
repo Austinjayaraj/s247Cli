@@ -1,0 +1,64 @@
+Facts checked against https://www.site24x7.com/help/api/ on 2026-12-08.
+Tests in internal/dc and internal/timeutil assert these values.
+
+API ROOT ENDPOINT
+  United States         https://www.site24x7.com/api
+  Europe                https://www.site24x7.eu/api
+  China                 https://www.site24x7.cn/api
+  India                 https://www.site24x7.in/api
+  Australia             https://www.site24x7.net.au/api
+  Japan                 https://app.site24x7.jp/api
+  Canada                https://www.site24x7.ca/api
+  United Kingdom        https://app.site24x7.uk/api
+  United Arab Emirates  https://app.site24x7.ae/api
+  Saudi Arabia          https://www.site24x7.sa/api
+
+ZOHO ACCOUNTS ROOT ENDPOINT
+  United States         https://accounts.zoho.com
+  Europe                https://accounts.zoho.eu
+  China                 https://accounts.zoho.com.cn
+  India                 https://accounts.zoho.in
+  Australia             https://accounts.zoho.com.au
+  Japan                 https://accounts.zoho.jp
+  Canada                https://accounts.zohocloud.ca
+  United Kingdom        https://accounts.zoho.uk
+  United Arab Emirates  https://accounts.zoho.ae
+  Saudi Arabia          https://accounts.zoho.sa
+
+REPORT PERIOD IDS (from "PERIOD AND SUPPORTED GRANULARITIES" + period table)
+  0 Last 1 hour      1 Last 24 hours    2 Last 7 Days      3 Today
+  4 Yesterday        5 Last 30 Days     7 Last Month       8 This Year
+  9 This Quarter    11 This Week       12 Last Week       13 This Month
+ 17 Last 6 hours    18 Last 12 hours   22 Last Quarter    25 Last 3 Months
+ 50 Custom Period (needs start_date/end_date)             51 Last Poll
+
+DATE FORMAT
+  yyyy-MM-dd'T'HH:mm:ssZZZZ  e.g. 2016-06-28T12:00:00+0530
+
+MONITOR STATUS CONSTANTS
+  0 Down  1 Up  2 Trouble  3 Critical  5 Suspended  7 Maintenance
+  9 Discovery  10 Configuration Error
+
+REQUEST HEADERS
+  Authorization: Zoho-oauthtoken {access_token}
+  Accept: application/json; version=2.0
+
+NOT IN THE SITE24X7 PAGE (taken from Zoho docs, zoho.com/accounts/protocol/oauth)
+  API console hosts for AE/SA (Site24x7 page lists "https://api-console.ae" /
+  "https://api-console.sa", assumed typo; we use api-console.zoho.ae/.sa)
+
+## OAuth spike results (live, accounts.zoho.in, 2026-12-08)
+- Client type: Mobile-based. Redirect http://127.0.0.1:8765/callback accepted.
+  Browser login with PKCE (S256) works with NO client_secret.
+- Multi-DC: one client; Settings tab has per-DC toggles (EU, AE, AU, SG, JP,
+  UK, CA, SA, US). CN not offered. None enabled yet (TL decision).
+- Scopes granted as named: Site24x7.Account.Read, Site24x7.Admin.Read,
+  Site24x7.Reports.Read, Site24x7.Operations.Read.
+- Revoke: POST /oauth/v2/revoke/token, header Authorization: Basic
+  base64("<client_id>:") (empty secret), body token=<refresh>&token_type=refresh_token.
+  Verified revoked:true. Token sent twice (query+body) or client_id as a
+  parameter -> HTTP 400 HTML page. No Basic header -> invalid_request JSON.
+  /oauth/v2/token/revoke (Site24x7 docs) -> HTML error page; not a real endpoint.
+- Site24x7 API on a plan without API access returns
+  "API is not supported for this pack..." -> CLI error code plan_no_api.
+- Not verified: device flow (needs a Non-browser client + secret).

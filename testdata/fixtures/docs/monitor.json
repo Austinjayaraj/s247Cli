@@ -1,0 +1,12 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "dns_port": "53", "state": 0, "monitor_type": "DNS",
+    "threshold_profile_id": "123412341234123414", "notification_profile_id": "123412341234123413",
+    "is_upgrade_available": false, "display_name": "DNS", "dns_host": "site-centos-64-1",
+    "monitor_id": "123412341234123411", "user_group_ids": ["123412341234123415"],
+    "on_call_schedule_id": "123412341234123446", "location_profile_id": "123412341234123412",
+    "domain_name": "site24x7.com", "lookup_type": 2, "check_frequency": "5", "timeout": 15
+  }
+}

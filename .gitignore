@@ -1,0 +1,37 @@
+# Reference clones (kept outside the repo, ignored as a safeguard)
+datadog/
+gcx/
+cx-cli/
+
+# Project-local agent skills (installed per machine, never committed)
+.claude/skills/
+.agents/
+skills-lock.json
+
+# Build output
+/dist/
+/bin/
+/s247cli
+/s247cli.exe
+*.test
+coverage.out
+
+# Secrets and local credentials - never commit
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+*credentials*.json
+*.token
+token.json
+config.local.toml
+
+# Raw (unscrubbed) API recordings. Only scrubbed fixtures in testdata/fixtures are committed.
+testdata/raw/
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,21 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": [
+    {
+      "dns_port": "53", "state": 0, "monitor_type": "DNS",
+      "threshold_profile_id": "726000000002090", "notification_profile_id": "726000000002035",
+      "is_upgrade_available": false, "display_name": "DNS", "dns_host": "site-centos-64-1",
+      "monitor_id": "726000000002101", "user_group_ids": ["726000000002003"],
+      "on_call_schedule_id": "726000000002048", "location_profile_id": "726000000084439",
+      "domain_name": "site24x7.com", "lookup_type": 2, "check_frequency": "5", "timeout": 15
+    },
+    {
+      "port": 21, "state": 0, "host_name": "site24x7.com", "monitor_type": "PORT_FTP",
+      "threshold_profile_id": "726000000002458", "notification_profile_id": "726000000002035",
+      "is_upgrade_available": false, "display_name": "FTP", "monitor_id": "726000000002460",
+      "user_group_ids": ["726000000002003"], "on_call_schedule_id": "726000000002048",
+      "location_profile_id": "726000000002033", "check_frequency": "5", "timeout": 10
+    }
+  ]
+}

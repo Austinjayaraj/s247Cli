@@ -1,0 +1,52 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "monitors": [
+      {
+        "name": "Zylker Server",
+        "down_reason": "Agent service monitor1 could not establish communication with the Server.",
+        "duration": "12 days 4 Hrs 55 Mins ",
+        "attribute_key": "cpu_used",
+        "status": 0,
+        "last_polled_time": "2015-07-21T16:37:41+0530",
+        "server_type": "WINDOWS",
+        "attribute_label": "CPU",
+        "monitor_type": "SERVER",
+        "unit": "%",
+        "attribute_value": "-",
+        "tags": ["down_tag"],
+        "monitor_id": "355000001863001"
+      },
+      {
+        "name": "ZylkerWeb",
+        "attribute_key": "response_time",
+        "status": 1,
+        "last_polled_time": "2015-07-21T11:37:51+0530",
+        "attributeName": "RESPONSETIME",
+        "monitor_type": "URL",
+        "attribute_label": "Response Time",
+        "attribute_value": 856,
+        "unit": "ms",
+        "monitor_id": "355000001863102"
+      },
+      {
+        "name": "ZylkerSite",
+        "attribute_key": "response_time",
+        "status": 2,
+        "last_polled_time": "2015-07-21T15:30:35+0530",
+        "attributeName": "RESPONSETIME",
+        "monitor_type": "URL",
+        "attribute_label": "Response Time",
+        "attribute_value": 308,
+        "unit": "ms",
+        "outage_id": "1526624941082",
+        "downtime_millis": "12885615",
+        "down_reason": "Response time from California - IN exceeded 2000 ms.",
+        "duration": "3 Hrs 35 Mins ",
+        "monitor_id": "355000001863103"
+      }
+    ],
+    "monitors_count": {"maintenance": 0, "up": 1, "down": 1, "critical": 0, "trouble": 1, "discovery": 0, "suspended": 0, "configuration_error": 0, "total": 3}
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "monitors": [
+      {
+        "status": 1,
+        "attributes": [{"attribute_label": "global.responsetime", "attribute_key": "response_time", "attribute_value": "-"}],
+        "name": "DNS",
+        "down_reason": "Network error",
+        "serverinfo": "site24x7.com",
+        "monitor_type": "DNS",
+        "last_polled_time": "2016-04-08T20:38:42+0530",
+        "tags": ["up_tag"],
+        "monitor_id": "113770000000191032"
+      },
+      {
+        "status": 1,
+        "attributes": [{"attribute_label": "global.responsetime", "attribute_key": "response_time", "attribute_value": "-"}],
+        "name": "testdns",
+        "serverinfo": "site24x7.com",
+        "monitor_type": "DNS",
+        "last_polled_time": "2016-04-14T22:19:34+0530",
+        "tags": ["up_tag"],
+        "monitor_id": "113770000010290043"
+      }
+    ]
+  }
+}

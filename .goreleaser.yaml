@@ -1,0 +1,41 @@
+version: 2
+
+project_name: s247cli
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: s247cli
+    main: ./cmd/s247cli
+    binary: s247cli
+    env: [CGO_ENABLED=0]
+    flags: [-trimpath]
+    ldflags:
+      - -s -w
+      - -X github.com/Austinjayaraj/s247Cli/internal/cli.version={{.Version}}
+      - -X github.com/Austinjayaraj/s247Cli/internal/cli.commit={{.ShortCommit}}
+      - -X github.com/Austinjayaraj/s247Cli/internal/cli.date={{.CommitDate}}
+      - -X github.com/Austinjayaraj/s247Cli/internal/config.DefaultClientID={{ .Env.S247_DEFAULT_CLIENT_ID }}
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  - formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    files: [README.md, LICENSE*, NOTICE*]
+
+checksum:
+  name_template: checksums.txt
+
+release:
+  prerelease: auto
+  draft: true
+
+changelog:
+  use: git
+  sort: asc

@@ -1,0 +1,21 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "isUpTimeCheckEnabled": false,
+    "name": "Monitor_current status",
+    "attribute_key": "response_time",
+    "status": 1,
+    "last_polled_time": "2015-07-21T15:16:17+0530",
+    "locations": [
+      {"status": 1, "last_polled_time": "2015-07-21T15:16:17+0530", "attribute_value": 4, "location_name": "New Jersey - US"}
+    ],
+    "monitor_type": "URL",
+    "attribute_label": "Response Time",
+    "attributeName": "RESPONSETIME",
+    "tags": ["zylker_tag", "web_tag"],
+    "attribute_value": 4,
+    "unit": "ms",
+    "monitor_id": "355000002275036"
+  }
+}

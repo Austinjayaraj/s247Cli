@@ -1,0 +1,27 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "status": 0,
+    "monitors": [
+      {
+        "name": "Monitor one",
+        "down_reason": "SSL Connection Error",
+        "duration": "5 days 22 Hrs 16 Mins ",
+        "attribute_key": "response_time",
+        "status": 0,
+        "last_polled_time": "2015-07-21T15:26:32+0530",
+        "locations": [
+          {"status": 0, "last_polled_time": "2015-07-21T15:26:32+0530", "attribute_value": "-", "location_name": "California - US"}
+        ],
+        "attribute_label": "Response Time",
+        "monitor_type": "URL",
+        "unit": "ms",
+        "attribute_value": "-",
+        "monitor_id": "355000002424041"
+      }
+    ],
+    "group_id": "355000002275032",
+    "group_name": "Group_monitor1"
+  }
+}

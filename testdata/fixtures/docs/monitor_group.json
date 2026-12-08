@@ -1,0 +1,14 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "group_id": "113770000041271035",
+    "display_name": "Group1",
+    "description": "Group all IDC monitors.",
+    "group_type": 1,
+    "monitors": ["726000000002460", "726000000002464"],
+    "check_frequency": 5,
+    "suppress_alert": false,
+    "health_threshold_count": 1
+  }
+}
