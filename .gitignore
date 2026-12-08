@@ -1,13 +1,3 @@
-# Reference clones (kept outside the repo, ignored as a safeguard)
-datadog/
-gcx/
-cx-cli/
-
-# Project-local agent skills (installed per machine, never committed)
-.claude/skills/
-.agents/
-skills-lock.json
-
 # Build output
 /dist/
 /bin/

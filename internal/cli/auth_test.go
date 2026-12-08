@@ -27,6 +27,7 @@ type harness struct {
 	stdout bytes.Buffer
 	stderr bytes.Buffer
 	tty    bool
+	goos   string // "" = runtime.GOOS
 	// routes maps an API path to a raw response body (fixture). Unrouted
 	// paths answer with a small status-count body.
 	routes map[string]string
@@ -85,6 +86,7 @@ func (h *harness) run(args ...string) int {
 		Stdout: &h.stdout, Stderr: &h.stderr,
 		Env:   func(k string) string { return h.env[k] },
 		IsTTY: func() bool { return h.tty },
+		GOOS:  h.goos,
 		Store: h.store, AccountsURL: h.zoho.URL, APIURL: h.api.URL,
 		Sleep: func(context.Context, time.Duration) error { return nil },
 		OpenBrowser: func(u string) error {
@@ -111,7 +113,7 @@ func (h *harness) json() map[string]any {
 
 func TestAuthLoginDeviceThenStatus(t *testing.T) {
 	h := newHarness(t)
-	h.env["CLAUDECODE"] = "1"
+	h.env["S247_AGENT"] = "1"
 	if code := h.run("auth", "login"); code != 0 {
 		t.Fatalf("exit %d stderr=%s", code, h.stderr.String())
 	}
@@ -142,6 +144,10 @@ func TestAuthLoginDeviceThenStatus(t *testing.T) {
 func TestAuthLoginBrowser(t *testing.T) {
 	h := newHarness(t)
 	delete(h.env, "S247_NO_BROWSER")
+	// Pin the browser check: same result on every CI runner (a headless
+	// Linux runner has no DISPLAY and would correctly pick the device flow).
+	h.goos = "linux"
+	h.env["DISPLAY"] = ":0"
 	ln, _ := net.Listen("tcp", "127.0.0.1:0")
 	port := ln.Addr().(*net.TCPAddr).Port
 	ln.Close()
@@ -149,6 +155,18 @@ func TestAuthLoginBrowser(t *testing.T) {
 		t.Fatalf("exit %d: %s", code, h.stderr.String())
 	}
 	if d := h.json()["data"].(map[string]any); d["flow"] != "browser" {
+		t.Errorf("flow %v", d["flow"])
+	}
+}
+
+func TestAuthLoginHeadlessLinuxUsesDevice(t *testing.T) {
+	h := newHarness(t)
+	delete(h.env, "S247_NO_BROWSER")
+	h.goos = "linux" // no DISPLAY / WAYLAND_DISPLAY in h.env
+	if code := h.run("auth", "login", "-o", "json"); code != 0 {
+		t.Fatalf("exit %d: %s", code, h.stderr.String())
+	}
+	if d := h.json()["data"].(map[string]any); d["flow"] != "device" {
 		t.Errorf("flow %v", d["flow"])
 	}
 }

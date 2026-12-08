@@ -42,7 +42,7 @@ func loggedIn(t *testing.T) *harness {
 
 func TestStatusOverviewShowsProblemsWorstFirst(t *testing.T) {
 	h := loggedIn(t)
-	h.env["CLAUDECODE"] = "1"
+	h.env["S247_AGENT"] = "1"
 	if code := h.run("status"); code != 0 {
 		t.Fatalf("exit %d: %s", code, h.stderr.String())
 	}

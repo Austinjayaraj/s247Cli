@@ -40,10 +40,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Scan history for secrets (gitleaks)
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      # The gitleaks action scans "<first pushed commit>^..HEAD", which fails
+      # when the first commit has no parent (a new branch with a root
+      # commit). Scanning the whole history with the CLI has no such edge.
+      - name: Scan full history for secrets (gitleaks)
+        run: |
+          go install github.com/zricethezav/gitleaks/v8@v8.24.3
+          "$(go env GOPATH)/bin/gitleaks" git --redact --verbose .
       - name: No credential files or tokens committed
         run: ./scripts/check-secrets.sh
 
