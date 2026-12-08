@@ -1,0 +1,72 @@
+# s247cli status
+
+Go/Cobra CLI for Site24x7, read-only, for agents (compact JSON) and humans (tables).
+Branch: `jonny` only. Commit and push each finished piece there; never force-push.
+
+## Milestones
+- M1 auth: done. Zoho OAuth browser login (PKCE, no secret), status, refresh, logout/revoke.
+  Device flow is coded but untested live (it needs a Non-browser client plus a secret).
+- M2 status + monitors: done. `status`, `monitors list|get`, `monitors groups list|get`, `api`.
+- M3 reports + logs: done (ddf90bf). `reports availability|performance|outages|alarms`,
+  `logs monitor`, `logs search` (EXPERIMENTAL).
+- M4 next: dashboards, `schema` introspection, docs, agent test script.
+
+## Decisions and why
+- GET only, ever. The `api` escape hatch rejects `://` and `..`, and IDs must be numeric, so input never changes the path.
+- Output: `{"data":...,"meta":{count,truncated}}` on stdout; errors as JSON on stderr.
+  JSON for agents and pipes, a table on a TTY; `-o json|yaml|table` or `S247_OUTPUT` overrides.
+- Exit codes: 0 ok, 1 API error, 2 usage, 3 auth or plan has no API, 4 not found, 5 rate limit or 5xx.
+- Lists default to `--limit 100`; `--full` returns raw API records.
+- Login uses a Zoho "Mobile-based" client: loopback redirect `http://127.0.0.1:8765/callback` plus PKCE.
+- The client ID comes only from the `S247_CLIENT_ID` env var. Nothing is committed; never store client secrets.
+- Fixtures: `testdata/fixtures/docs` holds docs samples (typos fixed).
+  `testdata/fixtures/recorded` holds real responses scrubbed by `internal/scrub`.
+  `scrub.Leaks` gates both writing and CI, and a human reviews every file before commit.
+- `logs search` is experimental: its endpoint is not in the API reference. It has no live test.
+
+## API quirks (verified live, IN DC)
+- Revoke: `POST /oauth/v2/revoke/token`, header `Authorization: Basic base64("client_id:")`.
+  Form body: `token=...&token_type=refresh_token`. Send the token once and no client_id parameter.
+- Version header: `Accept: application/json; version=2.0` by default. Version 2.1 for
+  Retrieve Monitor (by ID and by name) and Monitor Groups.
+- `/monitors` records use `type`, not `monitor_type`; BGP monitors keep their target in `prefix`.
+- Location status in `current_status` can be missing before the first poll (we omit it).
+- Scopes: everything uses the four read scopes. Reports use `Site24x7.Reports.Read`;
+  `/monitors` and `/monitor_groups` use `Site24x7.Admin.Read`.
+- Get Alarms is `/reports/alarm`. The docs heading says `/reports/alarms`, which returns Invalid URL.
+- Log reports: live uses `collection_time`/`con_time`; the docs say `collectiontime`/`connection_time`.
+  Values are strings; only the last 30 days are kept.
+- Performance: `table_data` location `"0"` is the aggregate; units are i18n keys
+  (`alerts.time.milliseconds` becomes `ms`).
+- Custom window: `period=50` plus `start_date`/`end_date` (`yyyy-MM-dd'T'HH:mm:ssZ`).
+- AppLogs: `GET /applog/search/{DD-MM-YYYY HH:mm:ss}/{same}/1-{n}/{desc|asc}?query=`.
+  - At most 1000 per call; times are in account time; spaces are sent as `%20`.
+  - `ErrorCode "1701"` means no matches (inferred) and is treated as zero results.
+  - A 30-day window failed once with a 5xx "Invalid data provided" error, then worked on retry.
+    It is still mapped to temporary (exit 5).
+  - `_zlf__zl_logtype` comes back as `s247oneindex`; names are in `sourcename` and `monitorid`.
+- Plans without API access return "not supported for this pack", mapped to `plan_no_api` (exit 3).
+- Full details: `testdata/docs/m3_endpoints.md`, `testdata/docs/site24x7_constants.txt`.
+
+## Open questions for the TL
+1. Final binary name (currently `s247cli`).
+2. License.
+3. Official Zoho client ID to ship (currently a personal client via env var).
+4. Per-DC clients vs one client with DC toggles (no DCs enabled yet besides IN).
+5. Is the undocumented AppLogs endpoint acceptable to ship, even marked experimental?
+
+## Commands (Git Bash, repo root)
+    export PATH="/c/Program Files/Go/bin:$PATH"
+    S247_TOKEN_STORE=file go test -race -count=1 ./...
+    go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0 run ./...
+    ./scripts/check-secrets.sh
+    S247_LIVE_TEST=1 go test ./internal/cli -run Live -count=1 -v          # needs a login
+    S247_LIVE_TEST=1 S247_RECORD=1 go test ./internal/cli -run Live -count=1 # re-record fixtures
+- Login: `S247_CLIENT_ID=... go run ./cmd/s247cli auth login`.
+- Git Bash rewrites a leading `/` in arguments: use `api monitors` or `MSYS_NO_PATHCONV=1`.
+- CI is `.github/workflows/go-ci.yml`: tests on 3 OSes, lint, gitleaks over full history, release check.
+
+## Not committed
+- Local agent definitions for doc checks, fixture leak review and test runs (git-excluded).
+- `testdata/raw/` (unscrubbed live probes, gitignored), `s247cli.exe` build output.
+- Reference clones and local tooling listed in `.git/info/exclude`.
