@@ -105,9 +105,15 @@ func newReportsAvailabilityCmd(a *app) *cobra.Command {
 Output (JSON):
   {"data":{"report":{"monitor_id","monitor","type","period","from","to"},
    "summary":{"availability_pct","downtime_pct","maintenance_pct",
-   "unmanaged_pct","down_count","alarm_count","downtime","mttr","mtbf"},
+   "unmanaged_pct","down_count","alarm_count","downtime","mttr","mtbf",
+   "monitored","note"},
    "locations":[{"location","availability_pct","down_count","downtime",
    "last_down"}]}}
+Percentages have 3 decimals. availability, downtime and maintenance are
+shares of "monitored" (up + down + maintenance time), not of the whole
+window: Site24x7 leaves out time the monitor was not monitored, such as
+before it was created or while suspended. "note" says so when "monitored"
+is shorter than the window.
 "locations" (worst first) only with --locations, which uses the slower
 availability summary endpoint.
 
@@ -141,8 +147,11 @@ availability summary endpoint.
 			if r.Format == output.Table {
 				reportHeader(r, rep.Report)
 				s := rep.Summary
-				fmt.Fprintf(r.Out, "availability %.2f%%  downtime %s  down %d  mttr %s  mtbf %s\n",
-					s.AvailabilityPct, dash(s.Downtime), s.DownCount, dash(s.MTTR), dash(s.MTBF))
+				fmt.Fprintf(r.Out, "availability %.3f%%  downtime %s  down %d  mttr %s  mtbf %s  monitored %s\n",
+					s.AvailabilityPct, dash(s.Downtime), s.DownCount, dash(s.MTTR), dash(s.MTBF), dash(s.Monitored))
+				if s.Note != "" {
+					fmt.Fprintf(r.Out, "note: %s\n", s.Note)
+				}
 				if len(rep.Locations) == 0 {
 					return nil
 				}
@@ -154,7 +163,7 @@ availability summary endpoint.
 	}
 	pf.add(cmd, "24h")
 	cmd.Flags().BoolVar(&locations, "locations", false, "add per-location availability")
-	return apiDoc(cmd, scopeReports, "2.0", `{"data":{"report":{"monitor_id","monitor","type","period","from","to"},"summary":{"availability_pct","downtime_pct","maintenance_pct","unmanaged_pct","down_count","alarm_count","downtime","mttr","mtbf"},"locations":[{"location","availability_pct","down_count","downtime","last_down"}]}}; "locations" only with --locations`, "GET /availability/monitor/{id}", "GET /reports/availability_summary/{id}")
+	return apiDoc(cmd, scopeReports, "2.0", `{"data":{"report":{"monitor_id","monitor","type","period","from","to"},"summary":{"availability_pct","downtime_pct","maintenance_pct","unmanaged_pct","down_count","alarm_count","downtime","mttr","mtbf","monitored","note"},"locations":[{"location","availability_pct","down_count","downtime","last_down"}]}}; "locations" only with --locations; percentages (3 decimals) are shares of "monitored"; "note" only when "monitored" is shorter than the window`, "GET /availability/monitor/{id}", "GET /reports/availability_summary/{id}")
 }
 
 // granularities maps --granularity to the documented unit_of_time constants.
@@ -335,7 +344,7 @@ func runOutages(cmd *cobra.Command, a *app, pf *periodFlags, path, def, rollingD
 	if r.Format == output.Table {
 		reportHeader(r, rep.Report)
 		if rep.Summary != nil {
-			fmt.Fprintf(r.Out, "availability %.2f%%  down %d\n", rep.Summary.AvailabilityPct, rep.Summary.DownCount)
+			fmt.Fprintf(r.Out, "availability %.3f%%  down %d\n", rep.Summary.AvailabilityPct, rep.Summary.DownCount)
 		}
 		fmt.Fprintln(r.Out)
 		return r.Write(rep.Outages, meta, site24x7.OutageColumns...)

@@ -28,10 +28,10 @@ func TestParseAvailabilitySummaryLocationsWorstFirst(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if rep.Summary.AlarmCount == nil || *rep.Summary.AlarmCount != 229 || rep.Summary.AvailabilityPct != 93.37 {
+	if rep.Summary.AlarmCount == nil || *rep.Summary.AlarmCount != 229 || rep.Summary.AvailabilityPct != 93.367 || rep.Summary.Note != "" {
 		t.Errorf("summary %+v", rep.Summary)
 	}
-	if len(rep.Locations) != 2 || rep.Locations[0].Location != "Dallas - US" || rep.Locations[0].AvailabilityPct != 93.34 {
+	if len(rep.Locations) != 2 || rep.Locations[0].Location != "Dallas - US" || rep.Locations[0].AvailabilityPct != 93.342 || rep.Locations[1].AvailabilityPct != 93.36 {
 		t.Errorf("locations %+v", rep.Locations)
 	}
 	if rep.Locations[0].LastDown != "2017-05-12T01:09:32+0530" {

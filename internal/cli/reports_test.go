@@ -126,7 +126,7 @@ func TestReportsTables(t *testing.T) {
 		t.Fatalf("exit %d: %s", code, h.stderr.String())
 	}
 	out := h.stdout.String()
-	for _, want := range []string{"FEB18-3  Past 1 day", "availability 0.00%  down 2", "MONITOR", "maintenance"} {
+	for _, want := range []string{"FEB18-3  Past 1 day", "availability 0.005%  down 2", "MONITOR", "maintenance"} {
 		if !strings.Contains(out, want) {
 			t.Errorf("table missing %q:\n%s", want, out)
 		}

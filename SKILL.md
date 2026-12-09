@@ -38,7 +38,7 @@ If the user asks for a change, tell them to make it in the Site24x7 web console.
 | 2 | Bad command, flag or argument | Fix it; check `s247cli schema` |
 | 3 | Auth problem, or the plan has no API access | Ask the user to log in |
 | 4 | Not found | Check the ID with a `list` command |
-| 5 | Rate limited or temporary failure | Wait, then retry once |
+| 5 | Rate limited, temporary failure or network timeout (`network_timeout`) | Wait, then retry once |
 
 ## Answering common questions
 
@@ -74,5 +74,9 @@ If the user asks for a change, tell them to make it in the Site24x7 web console.
   Say so when you use its results.
 - `dashboards` leaves out share links on purpose. `--full` includes them. Do not paste them
   anywhere public, because anyone with the link can view the dashboard.
+- Availability percentages (3 decimals) are shares of `summary.monitored` (up + down +
+  maintenance time), not of the whole window. When `summary.note` is present, the monitor was
+  not monitored for part of the window (created or suspended inside it): say so, and quote
+  `monitored` next to the percentage.
 - Keep answers short. Quote the numbers, such as availability percentage, down count and
   duration, rather than dumping the JSON.

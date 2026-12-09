@@ -334,6 +334,9 @@ func loginError(err error) error {
 
 // apiError maps Site24x7 API errors to CLI errors and exit codes.
 func apiError(err error) error {
+	if api.IsTimeout(err) {
+		return &output.Error{Code: "network_timeout", Message: err.Error(), Hint: "network timeout, retry", Exit: output.ExitRetry, Err: err}
+	}
 	var ae *api.Error
 	if !errors.As(err, &ae) {
 		return err

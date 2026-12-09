@@ -3,6 +3,7 @@ package site24x7
 import (
 	"encoding/json"
 	"fmt"
+	"math"
 	"sort"
 	"strconv"
 	"strings"
@@ -43,6 +44,14 @@ type Availability struct {
 	Downtime        string  `json:"downtime" yaml:"downtime"`
 	MTTR            string  `json:"mttr" yaml:"mttr"`
 	MTBF            string  `json:"mtbf" yaml:"mtbf"`
+	// Monitored is the time Site24x7 counted: up + down + maintenance.
+	// availability_pct, downtime_pct and maintenance_pct are shares of it,
+	// not of the whole window; unmanaged (suspended) time is left out.
+	Monitored string `json:"monitored,omitempty" yaml:"monitored,omitempty"`
+	// Note explains percentages when Monitored is shorter than the window.
+	Note string `json:"note,omitempty" yaml:"note,omitempty"`
+
+	monitored time.Duration
 }
 
 func availabilityFrom(r record) Availability {
@@ -55,6 +64,13 @@ func availabilityFrom(r record) Availability {
 		Downtime:        strings.TrimSpace(str(r["downtime_duration"])),
 		MTTR:            strings.TrimSpace(str(r["mttr"])),
 		MTBF:            strings.TrimSpace(str(r["mtbf"])),
+	}
+	a.UnmanagedPct = round3(a.UnmanagedPct)
+	if total, shares, ok := durationShares(r); ok {
+		a.AvailabilityPct, a.DowntimePct, a.MaintenancePct = shares[0], shares[1], shares[2]
+		a.Monitored, a.monitored = FormatDuration(total), total
+	} else {
+		a.AvailabilityPct, a.DowntimePct, a.MaintenancePct = round3(a.AvailabilityPct), round3(a.DowntimePct), round3(a.MaintenancePct)
 	}
 	if _, ok := r["alarm_count"]; ok {
 		n := toInt(r["alarm_count"])
@@ -91,10 +107,15 @@ func ParseAvailability(raw json.RawMessage) (AvailabilityReport, error) {
 		return AvailabilityReport{}, fmt.Errorf("availability: %w", err)
 	}
 	rep := AvailabilityReport{Report: reportInfo(d.Info), Summary: availabilityFrom(d.Summary)}
+	rep.Summary.Note = coverageNote(rep.Report, str(d.Info["generated_time"]), rep.Summary.monitored)
 	for _, l := range d.Details {
+		pct := round3(toFloat(l["availability_percentage"]))
+		if _, shares, ok := durationShares(l); ok {
+			pct = shares[0]
+		}
 		rep.Locations = append(rep.Locations, LocationAvailability{
 			Location:        str(l["name"]),
-			AvailabilityPct: toFloat(l["availability_percentage"]),
+			AvailabilityPct: pct,
 			DownCount:       toInt(l["down_count"]),
 			Downtime:        strings.TrimSpace(str(l["downtime_duration"])),
 			LastDown:        str(l["last_down"]),
@@ -434,3 +455,115 @@ func ParseLogSearch(raw json.RawMessage) (LogSearch, error) {
 	}
 	return out, nil
 }
+
+// availabilityKeys are the duration fields behind availability_pct,
+// downtime_pct and maintenance_pct. Site24x7 divides by their sum: the docs'
+// sample has a location with 91 days unmanaged and still 93.36% available.
+var availabilityKeys = [3]string{"availability_duration", "downtime_duration", "maintenance_duration"}
+
+// durationShares recomputes the three percentages from Site24x7's durations,
+// to 3 decimals (the API rounds to 2; the web UI shows 3). ok is false when a
+// duration is missing or unreadable, or nothing was monitored.
+func durationShares(r record) (total time.Duration, shares [3]float64, ok bool) {
+	var ds [3]time.Duration
+	for i, k := range availabilityKeys {
+		d, ok := ParseDuration(str(r[k]))
+		if !ok {
+			return 0, shares, false
+		}
+		ds[i] = d
+		total += d
+	}
+	if total <= 0 {
+		return 0, shares, false
+	}
+	for i, d := range ds {
+		shares[i] = round3(float64(d) / float64(total) * 100)
+	}
+	return total, shares, true
+}
+
+// coverageGap is how much shorter than the window the monitored time may be
+// before a note is added. Durations come rounded down to the minute.
+const coverageGap = 5 * time.Minute
+
+// coverageNote says when the percentages cover less than the report window,
+// for example because the monitor was created or suspended inside it. A
+// window that ends in the future (such as "This Year") counts up to when the
+// report was generated.
+func coverageNote(info ReportInfo, generated string, monitored time.Duration) string {
+	if monitored <= 0 {
+		return ""
+	}
+	from, err1 := time.Parse(dateLayout, info.From)
+	to, err2 := time.Parse(dateLayout, info.To)
+	if err1 != nil || err2 != nil {
+		return ""
+	}
+	if g, err := time.Parse(dateLayout, generated); err == nil && g.Before(to) {
+		to = g
+	}
+	if !to.After(from) {
+		return ""
+	}
+	window := to.Sub(from)
+	if window-monitored <= coverageGap {
+		return ""
+	}
+	return fmt.Sprintf("percentages cover %s monitored out of a %s window; Site24x7 leaves out time the monitor was not monitored (for example before it was created, or while suspended)",
+		FormatDuration(monitored), FormatDuration(window))
+}
+
+// dateLayout is Site24x7's report date format.
+const dateLayout = "2006-01-02T15:04:05-0700"
+
+// ParseDuration reads Site24x7 durations such as "3 days 0 Hrs 0 Mins",
+// "21 Hrs 53 Mins" or "0 Mins 23 Secs".
+func ParseDuration(s string) (time.Duration, bool) {
+	f := strings.Fields(s)
+	if len(f) == 0 || len(f)%2 != 0 {
+		return 0, false
+	}
+	var d time.Duration
+	for i := 0; i < len(f); i += 2 {
+		n, err := strconv.Atoi(f[i])
+		if err != nil || n < 0 {
+			return 0, false
+		}
+		var unit time.Duration
+		switch strings.TrimSuffix(strings.ToLower(f[i+1]), "s") {
+		case "day":
+			unit = 24 * time.Hour
+		case "hr", "hour":
+			unit = time.Hour
+		case "min", "minute":
+			unit = time.Minute
+		case "sec", "second":
+			unit = time.Second
+		default:
+			return 0, false
+		}
+		d += time.Duration(n) * unit
+	}
+	return d, true
+}
+
+// FormatDuration writes d in Site24x7's style: "2 days 3 Hrs 4 Mins",
+// "21 Hrs 53 Mins" or "4 Mins 5 Secs".
+func FormatDuration(d time.Duration) string {
+	d = d.Round(time.Second)
+	days, h := int(d/(24*time.Hour)), int(d%(24*time.Hour)/time.Hour)
+	m, sec := int(d%time.Hour/time.Minute), int(d%time.Minute/time.Second)
+	switch {
+	case days == 1:
+		return fmt.Sprintf("1 day %d Hrs %d Mins", h, m)
+	case days > 1:
+		return fmt.Sprintf("%d days %d Hrs %d Mins", days, h, m)
+	case h > 0:
+		return fmt.Sprintf("%d Hrs %d Mins", h, m)
+	default:
+		return fmt.Sprintf("%d Mins %d Secs", m, sec)
+	}
+}
+
+func round3(f float64) float64 { return math.Round(f*1000) / 1000 }

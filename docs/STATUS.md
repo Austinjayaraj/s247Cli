@@ -75,6 +75,14 @@ Branch: `jonny` only. Commit and push each finished piece there; never force-pus
   - A 30-day window failed once with a 5xx "Invalid data provided" error, then worked on retry.
     It is still mapped to temporary (exit 5).
   - `_zlf__zl_logtype` comes back as `s247oneindex`; names are in `sourcename` and `monitorid`.
+- Availability: `availability_percentage` is up / (up + down + maintenance) and rounded to
+  2 decimals. Time before the monitor existed and unmanaged time are left out, so a monitor
+  created 1h32m into a 24h window and down since showed 0.03% with 22h28m down (UI: 0.029%).
+  We recompute the shares from the durations to 3 decimals and add `monitored` plus a `note`
+  when it is more than 5 minutes short of the window (ended at `generated_time` if earlier).
+  Durations come rounded down to the minute, so the third decimal can differ from the UI by 0.001.
+- Network: from this network about 1 call in 4 to `site24x7.in` timed out at dial
+  (Windows WSAETIMEDOUT). Timeouts now exit 5 with code `network_timeout`.
 - Plans without API access return "not supported for this pack", mapped to `plan_no_api` (exit 3).
 - Full details: `testdata/docs/m3_endpoints.md`, `testdata/docs/site24x7_constants.txt`.
 
